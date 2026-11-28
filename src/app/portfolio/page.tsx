@@ -1,31 +1,21 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowRight,
   ChevronRight,
-  ZoomIn,
   X,
   ChevronLeft,
   Phone,
   MapPin,
-  Layers,
-  CheckCircle2,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-
-type PortfolioCategory =
-  | "All Work"
-  | "Signage & 3D Letters"
-  | "Outdoor & Flex"
-  | "Commercial Print";
+import OurWorkHero from "@/components/OurWorkHero";
 
 interface ProjectItem {
   id: string;
   title: string;
-  category: Exclude<PortfolioCategory, "All Work">;
+  category: string;
   tag: string;
   location: string;
   specs: string;
@@ -34,13 +24,6 @@ interface ProjectItem {
   featured?: boolean;
   wide?: boolean;
 }
-
-const CATEGORIES: PortfolioCategory[] = [
-  "All Work",
-  "Signage & 3D Letters",
-  "Outdoor & Flex",
-  "Commercial Print",
-];
 
 const PROJECTS: ProjectItem[] = [
   {
@@ -139,25 +122,19 @@ const PROJECTS: ProjectItem[] = [
 ];
 
 export default function PortfolioPage() {
-  const [activeCategory, setActiveCategory] = useState<PortfolioCategory>("All Work");
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
 
-  const filteredProjects =
-    activeCategory === "All Work"
-      ? PROJECTS
-      : PROJECTS.filter((item) => item.category === activeCategory);
-
-  const previewProject = previewIndex !== null ? filteredProjects[previewIndex] ?? null : null;
+  const previewProject = previewIndex !== null ? PROJECTS[previewIndex] ?? null : null;
 
   const handleNext = useCallback(() => {
-    if (previewIndex === null || filteredProjects.length === 0) return;
-    setPreviewIndex((previewIndex + 1) % filteredProjects.length);
-  }, [previewIndex, filteredProjects.length]);
+    if (previewIndex === null || PROJECTS.length === 0) return;
+    setPreviewIndex((previewIndex + 1) % PROJECTS.length);
+  }, [previewIndex]);
 
   const handlePrev = useCallback(() => {
-    if (previewIndex === null || filteredProjects.length === 0) return;
-    setPreviewIndex((previewIndex - 1 + filteredProjects.length) % filteredProjects.length);
-  }, [previewIndex, filteredProjects.length]);
+    if (previewIndex === null || PROJECTS.length === 0) return;
+    setPreviewIndex((previewIndex - 1 + PROJECTS.length) % PROJECTS.length);
+  }, [previewIndex]);
 
   useEffect(() => {
     if (previewIndex === null) return;
@@ -172,212 +149,17 @@ export default function PortfolioPage() {
 
   return (
     <div className="flex flex-col w-full bg-[#f8fafc]">
-      {/* Dark Top Hero Banner matching Testimonials Page Design */}
-      <section className="relative overflow-hidden hero-navy-gradient text-white min-h-[280px] sm:min-h-[320px] md:min-h-[350px] flex items-center">
-        <div className="absolute inset-0 z-0 hidden md:block">
-          <Image
-            src="/images/our_work_top.png"
-            alt="Ravi Arts Enterprises Our Portfolio Showcase"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-right select-none"
-            quality={95}
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#020b1e]/95 via-[#020b1e]/75 to-transparent sm:via-[#020b1e]/50 sm:to-transparent" />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10">
-          <div className="max-w-2xl md:max-w-3xl">
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="text-xs font-bold tracking-widest text-sky-400 uppercase">
-                OUR PORTFOLIO &bull; RECENT WORK
-              </span>
-              <span className="cmyk-gradient-bar" />
-            </div>
-            <h1 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl tracking-tight leading-tight">
-              Recent Print &amp; Signage{" "}
-              <span className="bg-gradient-to-r from-sky-400 via-rose-500 to-amber-400 bg-clip-text text-transparent">
-                Work
-              </span>
-            </h1>
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-              Real storefront LED boards, heavy-duty flex installations, and commercial offset prints delivered by our Kasna workshop across Greater Noida &amp; Delhi NCR.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Portfolio Filter & Gallery */}
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Header + Filter Pills */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-200">
-            <div className="space-y-1.5">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-sky-600">
-                Installed &amp; Printed In-House
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                Explore Our Completed{" "}
-                <span className="bg-gradient-to-r from-sky-600 via-rose-600 to-amber-500 bg-clip-text text-transparent">
-                  Projects
-                </span>
-              </h2>
-              <p className="text-sm text-slate-600">
-                Click any project card to inspect finish details and request the same format for your business.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Portfolio Categories">
-              {CATEGORIES.map((category) => {
-                const isActive = activeCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => {
-                      setActiveCategory(category);
-                      setPreviewIndex(null);
-                    }}
-                    className={`rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
-                      isActive
-                        ? "bg-slate-900 text-white border-slate-900 shadow-sm"
-                        : "bg-white text-slate-700 border-slate-200 hover:border-sky-300 hover:text-sky-700"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Responsive Project Grid */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredProjects.map((project, index) => (
-              <article
-                key={project.id}
-                className={`group rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-sky-200 transition-all duration-300 overflow-hidden flex flex-col ${
-                  project.wide && activeCategory === "All Work" ? "md:col-span-2 lg:col-span-2" : ""
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setPreviewIndex(index)}
-                  className={`relative w-full overflow-hidden bg-slate-900 cursor-pointer text-left ${
-                    project.wide && activeCategory === "All Work"
-                      ? "aspect-[16/9] sm:aspect-[12/5]"
-                      : "aspect-[16/9]"
-                  }`}
-                  aria-label={`Inspect ${project.title}`}
-                >
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} — ${project.tag}`}
-                    fill
-                    sizes={
-                      project.wide && activeCategory === "All Work"
-                        ? "(max-width: 768px) 100vw, 66vw"
-                        : "(max-width: 768px) 100vw, 33vw"
-                    }
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-
-                  <div className="absolute top-3 left-3 flex items-center gap-2">
-                    <span className="rounded-full bg-slate-950/80 backdrop-blur-sm border border-white/15 px-3 py-1 text-[11px] font-bold text-white">
-                      {project.tag}
-                    </span>
-                    {project.featured && (
-                      <span className="rounded-full bg-emerald-500/90 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-slate-950">
-                        Recent
-                      </span>
-                    )}
-                  </div>
-
-                  <span className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-md opacity-90 group-hover:bg-sky-500 group-hover:text-white transition-all">
-                    <ZoomIn className="h-4 w-4" />
-                  </span>
-                </button>
-
-                <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between space-y-4">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500 font-semibold">
-                      <span className="inline-flex items-center gap-1 text-sky-700">
-                        <Layers className="h-3.5 w-3.5" />
-                        {project.category}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3 w-3 text-slate-400" />
-                        {project.location}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-sky-700 transition-colors">
-                      {project.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                    <span className="text-[11px] font-semibold text-slate-500 truncate">
-                      {project.specs}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setPreviewIndex(index)}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 hover:text-sky-800 shrink-0 cursor-pointer"
-                    >
-                      <span>View</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Quality Standards Strip */}
-      <section className="py-10 bg-white border-y border-slate-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
-              <div>
-                <h3 className="text-sm font-extrabold text-slate-900">Direct Workshop Execution</h3>
-                <p className="text-xs text-slate-600 mt-1">
-                  Every board, flex banner, and offset sheet is fabricated and checked in-house before dispatch.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
-              <div>
-                <h3 className="text-sm font-extrabold text-slate-900">Site Measurement &amp; Fitting</h3>
-                <p className="text-xs text-slate-600 mt-1">
-                  Experienced fitting technicians handle fascia measurements, MS framing, and electrical wiring across Greater Noida &amp; NCR.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
-              <div>
-                <h3 className="text-sm font-extrabold text-slate-900">Weatherproof Materials</h3>
-                <p className="text-xs text-slate-600 mt-1">
-                  UV-stabilized inks, heavy GSM Star Flex, and waterproof LED modules built for long-lasting outdoor visibility.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Top Hero Section: Our Work with Cinematic Dual-Image Cross-Dissolve */}
+      <OurWorkHero
+        onInspectCaseStudy={(slide) => {
+          const idx = PROJECTS.findIndex(
+            (p) => p.image === slide.mockupImage || p.id === slide.id
+          );
+          if (idx !== -1) {
+            setPreviewIndex(idx);
+          }
+        }}
+      />
 
       {/* Bottom Consultation CTA */}
       <section className="py-12 sm:py-16">
@@ -461,7 +243,7 @@ export default function PortfolioPage() {
                 className="object-contain"
               />
 
-              {filteredProjects.length > 1 && (
+              {PROJECTS.length > 1 && (
                 <>
                   <button
                     type="button"

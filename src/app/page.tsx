@@ -22,6 +22,7 @@ import {
   Star,
   FolderCheck,
   Sparkles,
+  MapPin,
 } from "lucide-react";
 import { useQuote } from "@/context/QuoteContext";
 import HomeHeroBanner from "@/components/HomeHeroBanner";
@@ -31,6 +32,19 @@ import TrustedClientsSlider from "@/components/TrustedClientsSlider";
 import WorkProcessSection from "@/components/WorkProcessSection";
 import { GoogleIcon } from "@/components/SocialIcons";
 import AnimatedCounter from "@/components/AnimatedCounter";
+
+interface ProjectItem {
+  id: string;
+  title: string;
+  category: string;
+  tag: string;
+  location: string;
+  specs: string;
+  description: string;
+  image: string;
+  featured?: boolean;
+  wide?: boolean;
+}
 
 export default function HomePage() {
   const { openQuoteModal } = useQuote();
@@ -183,34 +197,99 @@ export default function HomePage() {
   ];
 
   // Portfolio items using real project photos from /images/work
-  const portfolio = [
+  const portfolioProjects: ProjectItem[] = [
     {
-      title: "AirTree Signage & Storefront Branding",
-      category: "SIGNAGE",
-      desc: "Architectural 3D board & illuminated storefront banner installation.",
+      id: "airtree-signage",
+      title: "AirTree Electronics Backlit Fascia",
+      category: "Signage & 3D Letters",
+      tag: "3D Acrylic LED Board",
+      location: "Greater Noida",
+      specs: "ACP Cladding • Laser-Cut 3D Acrylic • Waterproof LEDs",
+      description:
+        "Full storefront elevation engineered with CNC-routed ACP panels and high-lumen 3D illuminated acrylic channel lettering built for 24/7 visibility.",
       image: "/images/work/airtree.jpeg",
-      aspect: "aspect-[16/9]",
+      featured: true,
     },
     {
-      title: "Fitness Center Exterior Sign & Banners",
-      category: "LARGE FORMAT",
-      desc: "Heavy-duty outdoor flex & high-impact visual facade branding.",
+      id: "fitness-cafe-sign",
+      title: "Fitness First Nutrition Cafe Frontage",
+      category: "Signage & 3D Letters",
+      tag: "Storefront Glow Signage",
+      location: "Alpha Commercial Belt",
+      specs: "Matte ACP Base • Edge-Lit Acrylic • Weatherproof Frame",
+      description:
+        "Crisp high-contrast storefront signage board with uniform internal LED illumination and precision vinyl brand accents.",
       image: "/images/work/fitness.jpeg",
-      aspect: "aspect-[16/9]",
+      featured: true,
     },
     {
-      title: "Kakkar Chaap Backlit Glow Signboard",
-      category: "GLOW SIGN",
-      desc: "High-luminance weatherproof LED signage with structural MS framing.",
+      id: "kitchen-branding",
+      title: "Modular Kitchen Showroom Display",
+      category: "Outdoor & Flex",
+      tag: "Showroom Branding & Vinyl",
+      location: "Kasna & Pari Chowk",
+      specs: "Eco-Solvent Matte Vinyl • Sunboard Mounts • Fascia Board",
+      description:
+        "Complete interior and exterior display branding combining crisp large-format eco-solvent wall graphics and custom signage.",
       image: "/images/work/kitchen.jpeg",
-      aspect: "aspect-[16/9]",
+      featured: true,
     },
     {
-      title: "RDX Nutrition Glossy Gold 3D Sign",
-      category: "3D LETTERS",
-      desc: "Precision laser-cut golden mirror finish letters with halo lighting.",
+      id: "jym-fascia-wrap",
+      title: "Fitness Club Full Panoramic Hoarding",
+      category: "Outdoor & Flex",
+      tag: "Wide-Format Fascia & Flex",
+      location: "Greater Noida West",
+      specs: "Heavy-Duty Star Flex • MS Box Truss • Custom LED Floods",
+      description:
+        "Extra-wide storefront banner and rigid steel framing built to withstand harsh NCR weather without color fade or sag.",
       image: "/images/work/jym.jpeg",
-      aspect: "aspect-[12/5]",
+      featured: true,
+      wide: true,
+    },
+    {
+      id: "kakkar-chaap-board",
+      title: "Restaurant Menu & Glow Sign Installation",
+      category: "Signage & 3D Letters",
+      tag: "Backlit Menu & Sign Board",
+      location: "Gamma Sector, Greater Noida",
+      specs: "Translit Backlit Flex • Heavy Aluminium Profile • LED Modules",
+      description:
+        "High-brightness backlit display and counter menu branding designed to attract evening footfall cleanly.",
+      image: "/images/work/kakkar-chaap.png",
+    },
+    {
+      id: "corporate-brochures",
+      title: "Industrial Product Catalogues & Brochures",
+      category: "Commercial Print",
+      tag: "Multi-Color Offset Print",
+      location: "Kasna Industrial Area",
+      specs: "300 GSM Art Card Cover • 170 GSM Inside • Matte Lamination",
+      description:
+        "Sharp 4-color offset product catalogues printed and center-pinned in-house for Greater Noida manufacturing plants.",
+      image: "/images/portfolio-brochure.webp",
+    },
+    {
+      id: "premium-visiting-cards",
+      title: "Spot UV & Velvet Laminated Business Cards",
+      category: "Commercial Print",
+      tag: "Executive Stationery",
+      location: "Delhi NCR Corporates",
+      specs: "350–400 GSM Stock • Velvet Soft-Touch • Raised Spot UV",
+      description:
+        "Executive visiting cards, matching letterheads, and carbonless bill books finished with crisp die-cut edges.",
+      image: "/images/portfolio-cards.webp",
+    },
+    {
+      id: "corporate-apparel-kits",
+      title: "Custom Printed T-Shirts & Event Merchandise",
+      category: "Commercial Print",
+      tag: "Corporate Gifts & Apparel",
+      location: "Educational & Factory Teams",
+      specs: "DTF & Screen Printing • Ceramic Mugs • Custom Brand Kits",
+      description:
+        "Durable logo-printed polos, event T-shirts, mugs, and onboarding gift sets tailored for bulk staff orders.",
+      image: "/images/portfolio-tshirt.webp",
     },
   ];
 
@@ -414,34 +493,52 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Portfolio Carousel / Cards */}
+          {/* Simple Clean Responsive Project Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {portfolio.map((item) => (
+            {portfolioProjects.slice(0, 8).map((project) => (
               <div
-                key={item.title}
-                className="group relative flex flex-col overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-slate-300"
+                key={project.id}
+                className="group relative flex flex-col overflow-hidden rounded-2xl bg-white border border-slate-200/90 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-sky-300"
               >
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                   <Image
-                    src={item.image}
-                    alt={item.title}
+                    src={project.image}
+                    alt={project.title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
+                  <div className="absolute top-2.5 left-2.5">
+                    <span className="rounded-full bg-slate-900/80 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-bold text-white border border-white/15">
+                      {project.tag}
+                    </span>
+                  </div>
                 </div>
-                <div className="p-3.5">
-                  <h3 className="font-bold text-slate-900 text-xs sm:text-sm group-hover:text-sky-600 transition-colors">
-                    {item.title}
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => openQuoteModal(item.title)}
-                    className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-sky-600 hover:text-sky-700"
-                  >
-                    <span>Order Similar</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </button>
+
+                <div className="p-4 flex flex-col flex-1 justify-between space-y-3">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500">
+                      <MapPin className="h-3 w-3 text-amber-500 shrink-0" />
+                      <span className="truncate">{project.location}</span>
+                    </div>
+                    <h3 className="font-extrabold text-slate-900 text-sm leading-snug group-hover:text-sky-600 transition-colors line-clamp-2">
+                      {project.title}
+                    </h3>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-medium text-slate-500 truncate">
+                      {project.specs.split("•")[0]}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => openQuoteModal(project.title)}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 hover:text-sky-700 cursor-pointer shrink-0"
+                    >
+                      <span>Order Similar</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
