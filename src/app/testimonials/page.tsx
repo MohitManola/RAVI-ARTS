@@ -46,6 +46,27 @@ export default function TestimonialsPage() {
   const reviews = [
     {
       id: 1,
+      author: "Mohit Manola",
+      avatarBg: "bg-indigo-600 text-white",
+      quote:
+        "Excellent quality, professional service and reasonable prices. Very satisfied with the work. Highly recommended for all types of printing, signage & graphic solutions",
+      service: "Printing, Signage & Graphics",
+      rating: 5,
+      date: "40 minutes ago",
+      verified: true,
+    },
+    {
+      id: 2,
+      author: "Sacchin Kushwaha",
+      avatarBg: "bg-teal-600 text-white",
+      quote: "Best Quality Printing.",
+      service: "Quality Printing",
+      rating: 5,
+      date: "2 days ago",
+      verified: true,
+    },
+    {
+      id: 3,
       author: "Harshikha Tiwari",
       avatarBg: "bg-purple-600 text-white",
       quote: "Best printing services in greater noida",
@@ -55,7 +76,7 @@ export default function TestimonialsPage() {
       verified: true,
     },
     {
-      id: 2,
+      id: 4,
       author: "Sunil Rajak",
       avatarBg: "bg-blue-600 text-white",
       quote: "Best printing & signage services",
@@ -65,7 +86,7 @@ export default function TestimonialsPage() {
       verified: true,
     },
     {
-      id: 3,
+      id: 5,
       author: "Sunil Rajak",
       avatarBg: "bg-sky-600 text-white",
       quote: "Good signage services in greater noida",
@@ -75,7 +96,7 @@ export default function TestimonialsPage() {
       verified: true,
     },
     {
-      id: 4,
+      id: 6,
       author: "Manoj Kumar",
       avatarBg: "bg-emerald-600 text-white",
       quote: "Best work in greater noida",
@@ -85,7 +106,7 @@ export default function TestimonialsPage() {
       verified: true,
     },
     {
-      id: 5,
+      id: 7,
       author: "Jyoti Enterprises",
       avatarBg: "bg-amber-600 text-white",
       quote: "The owner is so good and well behavior..",
@@ -95,7 +116,7 @@ export default function TestimonialsPage() {
       verified: true,
     },
     {
-      id: 6,
+      id: 8,
       author: "Ved Sharma",
       avatarBg: "bg-rose-600 text-white",
       quote: "Superb finishing and reliable service.",
@@ -105,7 +126,7 @@ export default function TestimonialsPage() {
       verified: true,
     },
     {
-      id: 7,
+      id: 9,
       author: "Gagan Tyagi",
       avatarBg: "bg-orange-500 text-white",
       quote:
@@ -134,7 +155,7 @@ export default function TestimonialsPage() {
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "4.9",
-      reviewCount: "48",
+      reviewCount: "50",
       bestRating: "5",
       worstRating: "1",
     },

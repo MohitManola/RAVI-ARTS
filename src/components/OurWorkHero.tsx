@@ -142,18 +142,18 @@ export default function OurWorkHero({
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      className="relative w-full overflow-hidden bg-white py-6 sm:py-8 md:py-10 select-none border-b border-slate-100 focus:outline-none"
+      className="relative w-full overflow-hidden bg-white py-4 sm:py-8 md:py-10 select-none border-b border-slate-100 focus:outline-none"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Top Center Heading: Our Work */}
-        <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
-          <div className="inline-flex items-center gap-2 mb-2">
-            <span className="text-xs font-bold tracking-widest text-slate-700 uppercase">
+        <div className="flex flex-col items-center text-center mb-4 sm:mb-8">
+          <div className="inline-flex items-center gap-2 mb-1.5 sm:mb-2">
+            <span className="text-[10px] sm:text-xs font-bold tracking-widest text-slate-700 uppercase">
               PORTFOLIO SHOWCASE
             </span>
             <span className="cmyk-gradient-bar" />
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
             Our{" "}
             <span className="bg-gradient-to-r from-sky-600 via-rose-600 to-amber-500 bg-clip-text text-transparent">
               Work
@@ -270,9 +270,9 @@ export default function OurWorkHero({
             type="button"
             onClick={goPrev}
             aria-label="Previous work photo"
-            className="absolute left-1 sm:left-4 lg:left-6 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white/95 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="absolute left-1 sm:left-4 lg:left-6 z-20 flex h-8 w-8 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white/90 sm:bg-white/95 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 shadow-md sm:shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs"
           >
-            <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
+            <ChevronLeft className="h-4 w-4 sm:h-6 sm:w-6" />
           </button>
 
           {/* Right Arrow Button */}
@@ -280,27 +280,31 @@ export default function OurWorkHero({
             type="button"
             onClick={goNext}
             aria-label="Next work photo"
-            className="absolute right-1 sm:right-4 lg:right-6 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white/95 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="absolute right-1 sm:right-4 lg:right-6 z-20 flex h-8 w-8 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white/90 sm:bg-white/95 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 shadow-md sm:shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs"
           >
-            <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
+            <ChevronRight className="h-4 w-4 sm:h-6 sm:w-6" />
           </button>
         </div>
 
-        {/* Active Project Info Pill */}
-        <div className="mt-4 sm:mt-5 flex flex-col items-center justify-center text-center px-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/90 text-xs text-slate-700 shadow-2xs">
+        {/* Active Project Info Pill (Mobile-Safe with Truncation) */}
+        <div className="mt-3.5 sm:mt-5 flex flex-col items-center justify-center text-center px-3 max-w-full">
+          <div className="inline-flex max-w-full items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-slate-50 border border-slate-200/90 text-[11px] sm:text-xs text-slate-700 shadow-2xs">
             <span
               className="h-2 w-2 rounded-full transition-colors duration-500 shrink-0"
               style={{ backgroundColor: activeSlide.accentColor }}
             />
-            <span className="font-extrabold text-slate-900">{activeSlide.title}</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-slate-500 font-medium">{activeSlide.category}</span>
+            <span className="font-extrabold text-slate-900 truncate max-w-[220px] sm:max-w-none">
+              {activeSlide.title}
+            </span>
+            <span className="text-slate-300 hidden sm:inline">•</span>
+            <span className="text-slate-500 font-medium hidden sm:inline">
+              {activeSlide.category}
+            </span>
           </div>
         </div>
 
-        {/* Dots Indicator with Active Slide Brand Accent Highlight */}
-        <div className="mt-4 sm:mt-6 flex items-center justify-center gap-2">
+        {/* Dots Indicator with Active Slide Brand Accent Highlight (Touch-Friendly) */}
+        <div className="mt-3 sm:mt-5 flex items-center justify-center gap-1 sm:gap-2">
           {slides.map((slide, i) => {
             const isActive = i === activeIndex;
             return (
@@ -309,15 +313,19 @@ export default function OurWorkHero({
                 type="button"
                 onClick={() => setActiveIndex(i)}
                 aria-label={`Go to project ${i + 1}`}
-                className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${
-                  isActive
-                    ? "w-8 shadow-sm"
-                    : "w-2 bg-slate-300 hover:bg-slate-400"
-                }`}
-                style={{
-                  backgroundColor: isActive ? slide.accentColor : undefined,
-                }}
-              />
+                className="py-1 px-0.5 cursor-pointer"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all duration-500 ${
+                    isActive
+                      ? "w-7 sm:w-8 shadow-xs"
+                      : "w-2 bg-slate-300 hover:bg-slate-400"
+                  }`}
+                  style={{
+                    backgroundColor: isActive ? slide.accentColor : undefined,
+                  }}
+                />
+              </button>
             );
           })}
         </div>

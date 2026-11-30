@@ -43,32 +43,6 @@ export default function Footer() {
     <footer className="relative bg-[#07172d] text-slate-300 border-t border-sky-950/60 overflow-hidden">
       {/* Main Footer Content */}
       <div className="mx-auto max-w-7xl px-4 py-8 sm:py-14 sm:px-6 lg:px-8">
-        
-        {/* Mobile Quick Action Strip (Top of Footer for 1-tap phone and WhatsApp access) */}
-        <div className="block sm:hidden mb-8 pb-6 border-b border-white/10">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
-            Quick Workshop Contact
-          </p>
-          <div className="grid grid-cols-2 gap-2.5">
-            <a
-              href="tel:+919350036399"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-2.5 text-xs font-bold text-white shadow-xs active:scale-95 transition-all"
-            >
-              <Phone className="h-3.5 w-3.5 text-sky-400" />
-              <span>Call Us</span>
-            </a>
-            <a
-              href="https://wa.me/919350036399?text=Hello%20Ravi%20Arts%20Enterprises%2C%20I%20would%20like%20to%20get%20a%20quote%20for%20printing%20and%20signage."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] px-3 py-2.5 text-xs font-bold text-white shadow-xs active:scale-95 transition-all"
-            >
-              <WhatsAppIcon className="h-3.5 w-3.5 fill-white" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
           
           {/* Column 1: Brand (Colorful Logo + Tagline + CMYK Bar + Follow Us) */}

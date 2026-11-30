@@ -293,13 +293,13 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-3xl bg-slate-100 shadow-2xl border border-slate-200">
-                <div className="relative aspect-[16/10] w-full">
+              <div className="group relative overflow-hidden rounded-3xl bg-slate-100 border border-slate-200 hover:border-sky-300 transition-all duration-300 hover:-translate-y-0.5">
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <Image
-                    src="/images/ModernIndustrialPri.png"
+                    src="/images/newIMG.PNG"
                     alt="Ravi Arts High-Tech Industrial Printing Machinery"
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-102"
                   />
                 </div>
               </div>

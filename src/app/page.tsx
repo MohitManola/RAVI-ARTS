@@ -53,6 +53,23 @@ export default function HomePage() {
   const testimonials = [
     {
       id: 1,
+      quote:
+        "Excellent quality, professional service and reasonable prices. Very satisfied with the work. Highly recommended for all types of printing, signage & graphic solutions",
+      author: "Mohit Manola",
+      role: "Google Review • 40 minutes ago",
+      avatarBg: "bg-indigo-600 text-white",
+      rating: 5,
+    },
+    {
+      id: 2,
+      quote: "Best Quality Printing.",
+      author: "Sacchin Kushwaha",
+      role: "Google Review • 2 days ago",
+      avatarBg: "bg-teal-600 text-white",
+      rating: 5,
+    },
+    {
+      id: 3,
       quote: "Best printing services in greater noida",
       author: "Harshikha Tiwari",
       role: "Google Review • 3 reviews • 4 months ago",
@@ -60,7 +77,7 @@ export default function HomePage() {
       rating: 5,
     },
     {
-      id: 2,
+      id: 4,
       quote: "Best printing & signage services",
       author: "Sunil Rajak",
       role: "Google Review • 1 review • 4 months ago",
@@ -68,7 +85,7 @@ export default function HomePage() {
       rating: 5,
     },
     {
-      id: 3,
+      id: 5,
       quote: "Good signage services in greater noida",
       author: "Sunil Rajak",
       role: "Google Review • 1 review • 4 months ago",
@@ -76,7 +93,7 @@ export default function HomePage() {
       rating: 5,
     },
     {
-      id: 4,
+      id: 6,
       quote: "Best work in greater noida",
       author: "Manoj Kumar",
       role: "Google Review • 1 review • 3 months ago",
@@ -84,7 +101,7 @@ export default function HomePage() {
       rating: 5,
     },
     {
-      id: 5,
+      id: 7,
       quote: "The owner is so good and well behavior..",
       author: "Jyoti Enterprises",
       role: "Google Review • 2 reviews • 7 years ago",
@@ -92,7 +109,7 @@ export default function HomePage() {
       rating: 5,
     },
     {
-      id: 6,
+      id: 8,
       quote: "Superb finishing and reliable service.",
       author: "Ved Sharma",
       role: "Google Review • 7 photos • 4 months ago",
@@ -100,7 +117,7 @@ export default function HomePage() {
       rating: 5,
     },
     {
-      id: 7,
+      id: 9,
       quote:
         "Outstanding printing, glow signs, and branding solutions in Kasna & Greater Noida.",
       author: "Gagan Tyagi",

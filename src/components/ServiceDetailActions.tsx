@@ -14,14 +14,14 @@ export default function ServiceDetailActions({ serviceTitle }: ServiceDetailActi
   const { openQuoteModal } = useQuote();
 
   return (
-    <div className="flex flex-wrap items-center gap-3 pt-2">
+    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
       <button
         type="button"
         onClick={() => openQuoteModal(serviceTitle)}
-        className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-slate-800 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white text-slate-900 px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold shadow-sm hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
       >
         <span>Request Instant Quote</span>
-        <ArrowRight className="h-4 w-4 text-sky-400" />
+        <ArrowRight className="h-4 w-4 text-sky-600" />
       </button>
 
       <a
@@ -30,7 +30,7 @@ export default function ServiceDetailActions({ serviceTitle }: ServiceDetailActi
         )}.`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-[#20ba59] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#20ba59] active:scale-95 transition-all cursor-pointer"
       >
         <WhatsAppIcon className="h-4 w-4 fill-white" />
         <span>Chat on WhatsApp</span>
@@ -38,10 +38,10 @@ export default function ServiceDetailActions({ serviceTitle }: ServiceDetailActi
 
       <a
         href="tel:+919350036399"
-        className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-xs sm:text-sm font-semibold text-slate-800 shadow-xs hover:bg-slate-50 hover:border-slate-400 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-900/60 px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-white active:scale-95 transition-all cursor-pointer"
       >
-        <Phone className="h-4 w-4 text-sky-600" />
-        <span>+91-9350036399</span>
+        <Phone className="h-4 w-4 text-sky-400" />
+        <span>+91 93500 36399</span>
       </a>
     </div>
   );

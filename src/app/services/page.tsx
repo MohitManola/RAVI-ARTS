@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   ArrowRight,
-  CheckCircle2,
   Sparkles,
   Layers,
   Clock,
@@ -504,15 +503,15 @@ function ServicesContent() {
                   {/* Products & Sub-Services Included */}
                   <div className="space-y-2 pt-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                      <span className="text-[13px] sm:text-sm font-black uppercase tracking-wider text-black">
                         Products &amp; Capabilities Included
                       </span>
                       <span className="h-px flex-1 bg-slate-200" />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {svc.items.map((item) => (
-                        <div key={item} className="flex items-center gap-2 text-xs text-slate-700 font-medium">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                        <div key={item} className="flex items-center gap-2 text-xs sm:text-[13px] text-black font-bold">
+                          <span className="h-1.5 w-1.5 rounded-full bg-slate-900 shrink-0" />
                           <span>{item}</span>
                         </div>
                       ))}
