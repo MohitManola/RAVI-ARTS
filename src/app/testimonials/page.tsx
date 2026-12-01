@@ -50,7 +50,6 @@ export default function TestimonialsPage() {
       avatarBg: "bg-indigo-600 text-white",
       quote:
         "Excellent quality, professional service and reasonable prices. Very satisfied with the work. Highly recommended for all types of printing, signage & graphic solutions",
-      service: "Printing, Signage & Graphics",
       rating: 5,
       date: "40 minutes ago",
       verified: true,
@@ -60,7 +59,6 @@ export default function TestimonialsPage() {
       author: "Sacchin Kushwaha",
       avatarBg: "bg-teal-600 text-white",
       quote: "Best Quality Printing.",
-      service: "Quality Printing",
       rating: 5,
       date: "2 days ago",
       verified: true,
@@ -70,7 +68,6 @@ export default function TestimonialsPage() {
       author: "Harshikha Tiwari",
       avatarBg: "bg-purple-600 text-white",
       quote: "Best printing services in greater noida",
-      service: "Printing Services",
       rating: 5,
       date: "4 months ago",
       verified: true,
@@ -80,7 +77,6 @@ export default function TestimonialsPage() {
       author: "Sunil Rajak",
       avatarBg: "bg-blue-600 text-white",
       quote: "Best printing & signage services",
-      service: "Printing & Signage",
       rating: 5,
       date: "4 months ago",
       verified: true,
@@ -90,7 +86,6 @@ export default function TestimonialsPage() {
       author: "Sunil Rajak",
       avatarBg: "bg-sky-600 text-white",
       quote: "Good signage services in greater noida",
-      service: "Signage Services",
       rating: 5,
       date: "4 months ago",
       verified: true,
@@ -100,7 +95,6 @@ export default function TestimonialsPage() {
       author: "Manoj Kumar",
       avatarBg: "bg-emerald-600 text-white",
       quote: "Best work in greater noida",
-      service: "Printing & Signage Work",
       rating: 5,
       date: "3 months ago",
       verified: true,
@@ -110,7 +104,6 @@ export default function TestimonialsPage() {
       author: "Jyoti Enterprises",
       avatarBg: "bg-amber-600 text-white",
       quote: "The owner is so good and well behavior..",
-      service: "",
       rating: 5,
       date: "7 years ago",
       verified: true,
@@ -120,7 +113,6 @@ export default function TestimonialsPage() {
       author: "Ved Sharma",
       avatarBg: "bg-rose-600 text-white",
       quote: "Superb finishing and reliable service.",
-      service: "Signage & Print Portfolio",
       rating: 5,
       date: "4 months ago",
       verified: true,
@@ -131,7 +123,6 @@ export default function TestimonialsPage() {
       avatarBg: "bg-orange-500 text-white",
       quote:
         "Outstanding printing, glow signs, and branding solutions in Kasna & Greater Noida.",
-      service: "Local Guide Verified",
       rating: 5,
       date: "5 years ago",
       verified: true,
@@ -337,16 +328,8 @@ export default function TestimonialsPage() {
                       &ldquo;{rev.quote}&rdquo;
                     </p>
 
-                    {/* Service Tag & Google Action Bar */}
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
-                      {rev.service ? (
-                        <span className="inline-block rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-sky-700 border border-sky-100">
-                          {rev.service}
-                        </span>
-                      ) : (
-                        <span />
-                      )}
-
+                    {/* Google Action Bar */}
+                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
                       {/* Like & Share Action Buttons */}
                       <div className="flex items-center gap-1 text-slate-400">
                         <button

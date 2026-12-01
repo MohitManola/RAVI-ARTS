@@ -22,7 +22,6 @@ import {
   Star,
   FolderCheck,
   Sparkles,
-  MapPin,
 } from "lucide-react";
 import { useQuote } from "@/context/QuoteContext";
 import HomeHeroBanner from "@/components/HomeHeroBanner";
@@ -533,15 +532,9 @@ export default function HomePage() {
                 </div>
 
                 <div className="p-4 flex flex-col flex-1 justify-between space-y-3">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500">
-                      <MapPin className="h-3 w-3 text-amber-500 shrink-0" />
-                      <span className="truncate">{project.location}</span>
-                    </div>
-                    <h3 className="font-extrabold text-slate-900 text-sm leading-snug group-hover:text-sky-600 transition-colors line-clamp-2">
-                      {project.title}
-                    </h3>
-                  </div>
+                  <h3 className="font-extrabold text-slate-900 text-sm leading-snug group-hover:text-sky-600 transition-colors line-clamp-2">
+                    {project.title}
+                  </h3>
 
                   <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
                     <span className="text-[11px] font-medium text-slate-500 truncate">
