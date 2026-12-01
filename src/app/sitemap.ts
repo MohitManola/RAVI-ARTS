@@ -5,25 +5,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://raviartsenterprises.com";
   const now = new Date();
 
-  // Static site pages
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}`,
+      url: baseUrl,
       lastModified: now,
       changeFrequency: "daily",
       priority: 1.0,
+      images: [`${baseUrl}/images/hero-showcase.webp`],
     },
     {
       url: `${baseUrl}/services`,
       lastModified: now,
       changeFrequency: "daily",
-      priority: 0.9,
+      priority: 0.95,
+      images: [`${baseUrl}/images/hero-showcase.webp`],
     },
     {
       url: `${baseUrl}/portfolio`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.85,
+      images: [
+        `${baseUrl}/images/work/airtree.jpeg`,
+        `${baseUrl}/images/work/fitness.jpeg`,
+        `${baseUrl}/images/work/kitchen.jpeg`,
+        `${baseUrl}/images/work/jym.jpeg`,
+      ],
     },
     {
       url: `${baseUrl}/contact`,
@@ -36,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
+      images: [`${baseUrl}/images/newIMG.PNG`],
     },
     {
       url: `${baseUrl}/testimonials`,
@@ -57,12 +65,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Dynamic Service pages
   const serviceRoutes: MetadataRoute.Sitemap = servicesData.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
     lastModified: now,
     changeFrequency: "weekly",
-    priority: service.slug === "acrylic-letters" || service.slug === "flex-printing" || service.slug === "sign-boards" ? 0.95 : 0.9,
+    priority:
+      service.slug === "acrylic-letters" ||
+      service.slug === "flex-printing" ||
+      service.slug === "sign-boards"
+        ? 0.95
+        : 0.9,
+    images: [`${baseUrl}${encodeURI(service.image).replace(/&/g, "&amp;")}`],
   }));
 
   return [...staticRoutes, ...serviceRoutes];

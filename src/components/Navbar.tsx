@@ -124,10 +124,10 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               </div>
               <div className="h-3 w-px bg-slate-700 hidden lg:block" />
               <div className="hidden lg:flex items-center gap-3">
-                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="Instagram" className="hover:scale-115 transition-transform">
+                <a href="https://www.instagram.com/raviarts.ent?lqvp=cjJhZzVkajZrdHlv&utm_source=qr" target="_blank" rel="noopener noreferrer" title="Instagram" className="hover:scale-115 transition-transform">
                   <InstagramIcon className="h-4 w-4" />
                 </a>
-                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" title="Facebook" className="hover:scale-115 transition-transform">
+                <a href="https://www.facebook.com/share/1d34ZGEqGf/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" title="Facebook" className="hover:scale-115 transition-transform">
                   <FacebookIcon className="h-4 w-4" />
                 </a>
                 <a href="https://maps.app.goo.gl/8XEp1SBYLcZUSDV47?g_st=iw" target="_blank" rel="noopener noreferrer" title="Google Maps" className="hover:scale-115 transition-transform">
@@ -143,9 +143,8 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
 
         {/* Main Navbar */}
         <div
-          className={`relative mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
-            scrolled ? "py-2.5 min-h-[64px]" : "py-3.5 min-h-[72px] sm:min-h-[76px]"
-          }`}
+          className={`relative mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 lg:px-8 ${scrolled ? "py-2.5 min-h-[64px]" : "py-3.5 min-h-[72px] sm:min-h-[76px]"
+            }`}
         >
           {/* Mobile Full-Width Search Takeover (Covers Logo and Header for Perfect Space) */}
           {isSearchExpanded && (
@@ -161,11 +160,10 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
           {/* Brand Logo */}
           <Link
             href="/"
-            className={`group items-center gap-3 shrink-0 flex ${
-              isSearchExpanded
+            className={`group items-center gap-3 shrink-0 flex ${isSearchExpanded
                 ? "invisible pointer-events-none md:visible md:pointer-events-auto"
                 : "visible"
-            }`}
+              }`}
           >
             <div className="relative h-11 w-11 sm:h-12 sm:w-12 overflow-hidden rounded-xl bg-white p-0.5 shadow-2xs border border-slate-100/80 transition-transform duration-300 group-hover:scale-105">
               <Image
@@ -200,11 +198,10 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                   >
                     <Link
                       href={link.href}
-                      className={`relative inline-flex items-center gap-1.5 text-[15px] font-semibold whitespace-nowrap transition-colors ${
-                        isActive(link.href)
+                      className={`relative inline-flex items-center gap-1.5 text-[15px] font-semibold whitespace-nowrap transition-colors ${isActive(link.href)
                           ? "text-blue-600 font-bold"
                           : "text-slate-700 hover:text-blue-600"
-                      }`}
+                        }`}
                     >
                       <span>{link.name}</span>
                       <ChevronDown className="h-3.5 w-3.5 text-slate-500 transition-transform duration-200 group-hover:rotate-180" />
@@ -215,11 +212,10 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
 
                     {/* Dropdown Menu */}
                     <div
-                      className={`absolute left-0 top-full pt-2 w-80 transition-all duration-200 ${
-                        isServicesOpen
+                      className={`absolute left-0 top-full pt-2 w-80 transition-all duration-200 ${isServicesOpen
                           ? "opacity-100 visible translate-y-0"
                           : "opacity-0 invisible -translate-y-2 pointer-events-none"
-                      }`}
+                        }`}
                     >
                       <div className="rounded-2xl bg-white p-3 shadow-xl ring-1 ring-slate-900/10 border border-slate-100">
                         <div className="mb-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -260,11 +256,10 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`relative py-1.5 text-[15px] font-semibold whitespace-nowrap transition-colors ${
-                    isActive(link.href)
+                  className={`relative py-1.5 text-[15px] font-semibold whitespace-nowrap transition-colors ${isActive(link.href)
                       ? "text-blue-600 font-bold"
                       : "text-slate-700 hover:text-blue-600"
-                  }`}
+                    }`}
                 >
                   <span>{link.name}</span>
                   {isActive(link.href) && (
@@ -325,9 +320,8 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                 }}
                 aria-label="Search services"
                 title="Search printing & signage"
-                className={`h-10 w-10 items-center justify-center rounded-full text-slate-700 hover:text-blue-600 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer ${
-                  isSearchExpanded ? "invisible pointer-events-none" : "flex"
-                }`}
+                className={`h-10 w-10 items-center justify-center rounded-full text-slate-700 hover:text-blue-600 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer ${isSearchExpanded ? "invisible pointer-events-none" : "flex"
+                  }`}
               >
                 <Search className="h-5 w-5 stroke-[2.2]" />
               </button>
@@ -340,9 +334,8 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                 setIsOpen(!isOpen);
                 setIsSearchExpanded(false);
               }}
-              className={`items-center justify-center rounded-xl p-2 text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus:outline-none lg:hidden cursor-pointer ${
-                isSearchExpanded ? "invisible pointer-events-none md:inline-flex" : "inline-flex"
-              }`}
+              className={`items-center justify-center rounded-xl p-2 text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus:outline-none lg:hidden cursor-pointer ${isSearchExpanded ? "invisible pointer-events-none md:inline-flex" : "inline-flex"
+                }`}
               aria-label="Toggle navigation menu"
               aria-expanded={isOpen}
             >
@@ -364,30 +357,13 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                 <div key={link.name}>
                   <Link
                     href={link.href}
-                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-semibold transition-colors ${
-                      isActive(link.href)
+                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-semibold transition-colors ${isActive(link.href)
                         ? "bg-sky-50 text-sky-600 font-bold"
                         : "text-slate-800 hover:bg-slate-50"
-                    }`}
+                      }`}
                   >
                     <span>{link.name}</span>
-                    {link.hasDropdown && (
-                      <ChevronDown className="h-4 w-4 text-slate-400" />
-                    )}
                   </Link>
-                  {link.hasDropdown && (
-                    <div className="ml-4 pl-3 border-l-2 border-slate-100 py-1 space-y-1">
-                      {link.dropdownItems?.map((item) => (
-                        <Link
-                          key={item.name}
-                          href={item.href}
-                          className="block rounded-lg px-3 py-2 text-sm text-slate-600 hover:text-sky-600 hover:bg-slate-50 font-medium"
-                        >
-                          {item.name}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
                 </div>
               ))}
             </div>

@@ -4,11 +4,30 @@ import Link from "next/link";
 import { ChevronRight, Phone, Mail, MapPin, Clock, Globe } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Ravi Arts Enterprises - Kasna Greater Noida",
+  title: "Terms & Conditions",
   description:
     "Clear, straightforward Terms & Conditions for printing, signage, artwork approval, payments, and delivery at Ravi Arts Enterprises, Kasna, Greater Noida.",
   alternates: {
-    canonical: "https://www.raviartsenterprises.com/terms-and-conditions",
+    canonical: "https://raviartsenterprises.com/terms-and-conditions",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "Terms & Conditions | Ravi Arts Enterprises",
+    description:
+      "Service terms covering print estimates, proof approval, timelines, and delivery at Ravi Arts Enterprises.",
+    url: "https://raviartsenterprises.com/terms-and-conditions",
+    siteName: "Ravi Arts Enterprises",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Terms & Conditions | Ravi Arts Enterprises",
+    description:
+      "Terms & Conditions for custom printing and signage fabrication at Ravi Arts Enterprises.",
   },
 };
 

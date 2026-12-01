@@ -20,11 +20,30 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Ravi Arts Enterprises - Kasna Greater Noida",
+  title: "Privacy Policy",
   description:
-    "Official Privacy Policy of Ravi Arts Enterprises. Learn how we collect, use, store, and protect your personal details, artwork, and project information.",
+    "Official Privacy Policy of Ravi Arts Enterprises in Kasna, Greater Noida. Learn how we collect, use, store, and protect your personal details, artwork, and project information.",
   alternates: {
-    canonical: "https://www.raviartsenterprises.com/privacy-policy",
+    canonical: "https://raviartsenterprises.com/privacy-policy",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "Privacy Policy | Ravi Arts Enterprises",
+    description:
+      "How Ravi Arts Enterprises collects, handles, and safeguards customer details and print artwork.",
+    url: "https://raviartsenterprises.com/privacy-policy",
+    siteName: "Ravi Arts Enterprises",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Privacy Policy | Ravi Arts Enterprises",
+    description:
+      "Privacy policy and artwork confidentiality guidelines for Ravi Arts Enterprises.",
   },
 };
 

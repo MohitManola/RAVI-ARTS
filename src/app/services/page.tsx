@@ -393,7 +393,7 @@ function ServicesContent() {
                     value={inlineSearch}
                     onChange={(e) => setInlineSearch(e.target.value)}
                     placeholder="Refine search..."
-                    className="w-44 sm:w-56 py-1.5 pl-3 pr-8 text-xs rounded-full border border-slate-300 bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-slate-800 placeholder:text-slate-400"
+                    className="w-44 sm:w-56 py-1.5 pl-3 pr-8 text-base sm:text-xs rounded-full border border-slate-300 bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-slate-800 placeholder:text-slate-400"
                   />
                   <button
                     type="submit"

@@ -354,7 +354,7 @@ export default function ContactPage() {
                             setFormData({ ...formData, name: e.target.value })
                           }
                           placeholder="e.g. Rahul Verma"
-                          className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-all ${errors.name
+                          className={`w-full rounded-xl border px-3.5 py-2.5 text-base sm:text-sm outline-none transition-all ${errors.name
                             ? "border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                             : "border-slate-200 focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
                             }`}
@@ -379,7 +379,7 @@ export default function ContactPage() {
                             setFormData({ ...formData, phone: e.target.value })
                           }
                           placeholder="10-digit mobile number"
-                          className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-all ${errors.phone
+                          className={`w-full rounded-xl border px-3.5 py-2.5 text-base sm:text-sm outline-none transition-all ${errors.phone
                             ? "border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                             : "border-slate-200 focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
                             }`}
@@ -406,7 +406,7 @@ export default function ContactPage() {
                             setFormData({ ...formData, email: e.target.value })
                           }
                           placeholder="name@business.com"
-                          className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-all ${errors.email
+                          className={`w-full rounded-xl border px-3.5 py-2.5 text-base sm:text-sm outline-none transition-all ${errors.email
                             ? "border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                             : "border-slate-200 focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
                             }`}
@@ -429,7 +429,7 @@ export default function ContactPage() {
                           onChange={(e) =>
                             setFormData({ ...formData, service: e.target.value })
                           }
-                          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
+                          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
                         >
                           <option value="Flex & Large Format Printing">
                             Flex &amp; Large Format Printing
@@ -474,7 +474,7 @@ export default function ContactPage() {
                           setFormData({ ...formData, dimensions: e.target.value })
                         }
                         placeholder="e.g. 12x4 ft Outdoor Board, 500 Brochures, etc."
-                        className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
+                        className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base sm:text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
                       />
                     </div>
 
@@ -490,7 +490,7 @@ export default function ContactPage() {
                           setFormData({ ...formData, message: e.target.value })
                         }
                         placeholder="Please describe your requirements, timeline, or design details..."
-                        className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-all ${errors.message
+                        className={`w-full rounded-xl border px-3.5 py-2.5 text-base sm:text-sm outline-none transition-all ${errors.message
                           ? "border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                           : "border-slate-200 focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
                           }`}
@@ -557,30 +557,32 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col items-center md:flex-row md:flex-wrap md:items-center gap-2.5 md:gap-3 w-full md:w-auto">
               <a
                 href="https://maps.google.com/?cid=16584880572522717071"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-slate-800 transition-all shadow-xs"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-5 md:px-4 py-2.5 text-xs font-bold text-white hover:bg-slate-800 transition-all shadow-xs"
               >
                 <MapPin className="h-3.5 w-3.5 text-rose-400" />
                 <span>Get Driving Directions</span>
               </a>
-              <a
-                href="tel:+919350036399"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-xs"
-              >
-                <Phone className="h-3.5 w-3.5 text-sky-600" />
-                <span>Call +91 93500 36399</span>
-              </a>
-              <a
-                href="tel:+919971145089"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-xs"
-              >
-                <Phone className="h-3.5 w-3.5 text-sky-600" />
-                <span>Call +91 99711 45089</span>
-              </a>
+              <div className="grid grid-cols-2 gap-2 w-full sm:w-auto md:contents">
+                <a
+                  href="tel:+919350036399"
+                  className="inline-flex items-center justify-center gap-1 sm:gap-2 rounded-full border border-slate-300 bg-white px-2 sm:px-4 py-2.5 text-[10.5px] sm:text-xs font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-xs whitespace-nowrap"
+                >
+                  <Phone className="h-3.5 w-3.5 text-sky-600 shrink-0" />
+                  <span>Call +91 93500 36399</span>
+                </a>
+                <a
+                  href="tel:+919971145089"
+                  className="inline-flex items-center justify-center gap-1 sm:gap-2 rounded-full border border-slate-300 bg-white px-2 sm:px-4 py-2.5 text-[10.5px] sm:text-xs font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-xs whitespace-nowrap"
+                >
+                  <Phone className="h-3.5 w-3.5 text-sky-600 shrink-0" />
+                  <span>Call +91 99711 45089</span>
+                </a>
+              </div>
             </div>
           </div>
 

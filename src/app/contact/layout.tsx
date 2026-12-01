@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Workshop Location & Phone Numbers | Ravi Arts Enterprises",
+  title: "Contact Us - Kasna Workshop Location & Phone Numbers",
   description:
     "Get in touch with Ravi Arts Enterprises in Kasna, Greater Noida. Call +91 93500 36399 or +91 99711 45089, visit our workshop, or request a fast WhatsApp quote for all printing and signage requirements.",
   keywords: [

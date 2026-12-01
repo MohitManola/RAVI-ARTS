@@ -1,0 +1,11 @@
+/* TEAM */
+Company: Ravi Arts Enterprises
+Location: Kasna, Greater Noida/Delhi NCR, Uttar Pradesh - 201310, India
+Phone: +91 93500 36399, +91 99711 45089
+Email: raviarts29@gmail.com
+Instagram: https://www.instagram.com/raviarts.ent?lqvp=cjJhZzVkajZrdHlv&utm_source=qr
+Facebook: https://www.facebook.com/share/1d34ZGEqGf/?mibextid=wwXIfr
+
+/* SITE */
+Standards: HTML5, CSS3, Next.js App Router, Schema.org LocalBusiness, Sitemap, Robots.txt, LLMs.txt
+URL: https://raviartsenterprises.com

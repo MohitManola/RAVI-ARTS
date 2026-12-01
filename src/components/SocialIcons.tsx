@@ -11,13 +11,13 @@ export interface SocialLink {
 export const socialLinks: SocialLink[] = [
   {
     name: "Instagram",
-    href: "https://www.instagram.com/",
+    href: "https://www.instagram.com/raviarts.ent?lqvp=cjJhZzVkajZrdHlv&utm_source=qr",
     label: "Follow us on Instagram",
     ariaLabel: "Follow Ravi Arts Enterprises on Instagram",
   },
   {
     name: "Facebook",
-    href: "https://www.facebook.com/",
+    href: "https://www.facebook.com/share/1d34ZGEqGf/?mibextid=wwXIfr",
     label: "Follow us on Facebook",
     ariaLabel: "Follow Ravi Arts Enterprises on Facebook",
   },

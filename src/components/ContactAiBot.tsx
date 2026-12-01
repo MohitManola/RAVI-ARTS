@@ -675,7 +675,7 @@ export default function ContactAiBot() {
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           placeholder="Type any word (e.g. Flex, LED, Visiting Cards, Rates)..."
-          className="flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 transition-all"
+          className="flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 transition-all"
         />
         <button
           type="submit"

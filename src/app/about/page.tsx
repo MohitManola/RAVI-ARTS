@@ -18,9 +18,43 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About Us | Ravi Arts Enterprises - Kasna, Greater Noida",
+  title: "About Us - Printing & Signage Specialists in Kasna, Greater Noida",
   description:
-    "Learn about Ravi Arts Enterprises, Greater Noida's trusted printing, signage, and visual branding specialist with state-of-the-art machinery and skilled craftsmen.",
+    "Learn about Ravi Arts Enterprises, Greater Noida's trusted printing, signage, and visual branding workshop in Kasna with eco-solvent printers, CNC/laser cutters, and in-house LED assembly.",
+  keywords: [
+    "about ravi arts enterprises",
+    "printing workshop kasna greater noida",
+    "signage manufacturer greater noida",
+    "cnc laser cutting kasna",
+    "in-house printing press delhi ncr",
+  ],
+  alternates: {
+    canonical: "https://raviartsenterprises.com/about",
+  },
+  openGraph: {
+    title: "About Ravi Arts Enterprises | Kasna, Greater Noida",
+    description:
+      "Inside our Kasna printing & signage workshop: large-format eco-solvent printers, CNC/laser routers, digital presses, and custom LED sign fabrication.",
+    url: "https://raviartsenterprises.com/about",
+    siteName: "Ravi Arts Enterprises",
+    images: [
+      {
+        url: "/images/newIMG.PNG",
+        width: 1200,
+        height: 630,
+        alt: "Ravi Arts Enterprises Printing Workshop in Kasna",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Ravi Arts Enterprises | Kasna Greater Noida",
+    description:
+      "Trusted printing, signage & 3D acrylic fabrication workshop in Kasna, Greater Noida.",
+    images: ["/images/newIMG.PNG"],
+  },
 };
 
 export default function AboutPage() {

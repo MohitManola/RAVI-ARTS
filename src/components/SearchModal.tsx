@@ -40,10 +40,14 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   // Focus input on open
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => {
-        inputRef.current?.focus();
+      const timer = setTimeout(() => {
+        inputRef.current?.focus({ preventScroll: true });
       }, 50);
       document.body.style.overflow = "hidden";
+      return () => {
+        clearTimeout(timer);
+        document.body.style.overflow = "";
+      };
     } else {
       document.body.style.overflow = "";
       setQuery("");
@@ -121,14 +125,14 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             }}
             onKeyDown={handleInputKeyDown}
             placeholder="Search printing, signage, corporate gifts, visiting cards..."
-            className="w-full text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none bg-transparent"
+            className="w-full text-base font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none bg-transparent"
           />
           {query ? (
             <button
               type="button"
               onClick={() => {
                 setQuery("");
-                inputRef.current?.focus();
+                inputRef.current?.focus({ preventScroll: true });
               }}
               aria-label="Clear search input"
               className="p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors mr-2 cursor-pointer"
@@ -231,7 +235,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       type="button"
                       onClick={() => {
                         setQuery(term);
-                        inputRef.current?.focus();
+                        inputRef.current?.focus({ preventScroll: true });
                       }}
                       className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50/70 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-sky-400 hover:bg-sky-50 hover:text-sky-600 transition-all cursor-pointer"
                     >

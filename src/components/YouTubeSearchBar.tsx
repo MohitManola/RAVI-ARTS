@@ -44,13 +44,14 @@ export default function YouTubeSearchBar({
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Focus input automatically when expanded
+  // Focus input automatically when expanded without scrolling viewport
   useEffect(() => {
     if (isExpanded) {
-      setTimeout(() => {
-        inputRef.current?.focus();
+      const timer = setTimeout(() => {
+        inputRef.current?.focus({ preventScroll: true });
         setIsOpen(true);
       }, 50);
+      return () => clearTimeout(timer);
     } else if (!isMobile) {
       setIsOpen(false);
       setQuery("");
@@ -70,7 +71,7 @@ export default function YouTubeSearchBar({
         }
         setIsOpen(true);
         setTimeout(() => {
-          inputRef.current?.focus();
+          inputRef.current?.focus({ preventScroll: true });
         }, 50);
       }
     };
@@ -255,7 +256,7 @@ export default function YouTubeSearchBar({
                 : "Search services, products, visiting cards..."
             }
             aria-label="Search"
-            className="w-full py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none"
+            className="w-full py-2 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none"
           />
 
           {/* Clear Button */}
@@ -265,7 +266,7 @@ export default function YouTubeSearchBar({
               onClick={() => {
                 setQuery("");
                 setSelectedIndex(-1);
-                inputRef.current?.focus();
+                inputRef.current?.focus({ preventScroll: true });
               }}
               aria-label="Clear search"
               className="p-1 mr-1 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer rounded-full hover:bg-slate-200/60"

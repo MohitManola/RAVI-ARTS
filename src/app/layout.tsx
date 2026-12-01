@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import FloatingCallButton from "@/components/FloatingCallButton";
+import ScrollToTop from "@/components/ScrollToTop";
 import { QuoteProvider } from "@/context/QuoteContext";
 
 const geistSans = Geist({
@@ -45,7 +46,10 @@ export const metadata: Metadata = {
     "Ravi Arts Enterprises",
     "commercial printing greater noida up",
   ],
-  authors: [{ name: "Ravi Arts Enterprises" }],
+  authors: [{ name: "Ravi Arts Enterprises", url: "https://raviartsenterprises.com" }],
+  creator: "Ravi Arts Enterprises",
+  publisher: "Ravi Arts Enterprises",
+  category: "Printing & Signage Services",
   alternates: {
     canonical: "https://raviartsenterprises.com",
   },
@@ -102,59 +106,77 @@ export const metadata: Metadata = {
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Ravi Arts Enterprises",
-  alternateName: "Ravi Arts",
-  image: "https://raviartsenterprises.com/images/logo_1.png",
-  logo: "https://raviartsenterprises.com/images/logo_1.png",
-  url: "https://raviartsenterprises.com",
-  telephone: ["+91-9350036399", "+91-9971145089"],
-  email: "raviartsenterprises@gmail.com",
-  priceRange: "₹₹",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Kasna",
-    addressLocality: "Greater Noida/Delhi NCR",
-    addressRegion: "Uttar Pradesh",
-    postalCode: "201310",
-    addressCountry: "IN",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 28.4355,
-    longitude: 77.5307,
-  },
-  openingHoursSpecification: [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
+      "@type": "LocalBusiness",
+      "@id": "https://raviartsenterprises.com/#organization",
+      name: "Ravi Arts Enterprises",
+      alternateName: "Ravi Arts",
+      image: "https://raviartsenterprises.com/images/logo_1.png",
+      logo: "https://raviartsenterprises.com/images/logo_1.png",
+      url: "https://raviartsenterprises.com",
+      telephone: ["+91-9350036399", "+91-9971145089"],
+      email: "raviarts29@gmail.com",
+      priceRange: "₹₹",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Kasna",
+        addressLocality: "Greater Noida/Delhi NCR",
+        addressRegion: "Uttar Pradesh",
+        postalCode: "201310",
+        addressCountry: "IN",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 28.4355,
+        longitude: 77.5307,
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
+          opens: "09:30",
+          closes: "18:30",
+        },
       ],
-      opens: "09:30",
-      closes: "18:30",
+      areaServed: [
+        "Kasna",
+        "Greater Noida",
+        "Noida",
+        "Delhi",
+        "Delhi NCR",
+        "Uttar Pradesh",
+        "UP",
+        "Yamuna Expressway",
+        "Surajpur",
+        "Ecotech Greater Noida",
+        "Pari Chowk",
+      ],
+      sameAs: [
+        "https://maps.app.goo.gl/8XEp1SBYLcZUSDV47?g_st=iw",
+        "https://www.instagram.com/raviarts.ent?lqvp=cjJhZzVkajZrdHlv&utm_source=qr",
+        "https://www.facebook.com/share/1d34ZGEqGf/?mibextid=wwXIfr",
+      ],
     },
-  ],
-  areaServed: [
-    "Kasna",
-    "Greater Noida",
-    "Noida",
-    "Delhi",
-    "Delhi NCR",
-    "Uttar Pradesh",
-    "UP",
-    "Yamuna Expressway",
-    "Surajpur",
-    "Ecotech Greater Noida",
-    "Pari Chowk",
-  ],
-  sameAs: [
-    "https://maps.app.goo.gl/8XEp1SBYLcZUSDV47?g_st=iw",
+    {
+      "@type": "WebSite",
+      "@id": "https://raviartsenterprises.com/#website",
+      url: "https://raviartsenterprises.com",
+      name: "Ravi Arts Enterprises",
+      publisher: { "@id": "https://raviartsenterprises.com/#organization" },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: "https://raviartsenterprises.com/services?q={search_term_string}",
+        "query-input": "required name=search_term_string",
+      },
+    },
   ],
 };
 
@@ -169,6 +191,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="Ravi Arts Enterprises LLMs Reference"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -176,6 +204,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-[#eff7ff] text-slate-900 selection:bg-sky-500 selection:text-white">
         <QuoteProvider>
+          <ScrollToTop />
           <Navbar />
           <main className="flex-1 w-full">{children}</main>
           <Footer />

@@ -168,7 +168,7 @@ export default function QuoteModal({ isOpen, onClose, defaultService = "Flex & L
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Rahul Verma"
-                    className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-all ${
+                    className={`w-full rounded-xl border px-3.5 py-2.5 text-base sm:text-sm outline-none transition-all ${
                       errors.name
                         ? "border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                         : "border-slate-200 focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
@@ -192,7 +192,7 @@ export default function QuoteModal({ isOpen, onClose, defaultService = "Flex & L
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="10-digit mobile number"
-                    className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-all ${
+                    className={`w-full rounded-xl border px-3.5 py-2.5 text-base sm:text-sm outline-none transition-all ${
                       errors.phone
                         ? "border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                         : "border-slate-200 focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
@@ -218,7 +218,7 @@ export default function QuoteModal({ isOpen, onClose, defaultService = "Flex & L
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="name@business.com"
-                    className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-all ${
+                    className={`w-full rounded-xl border px-3.5 py-2.5 text-base sm:text-sm outline-none transition-all ${
                       errors.email
                         ? "border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                         : "border-slate-200 focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
@@ -240,7 +240,7 @@ export default function QuoteModal({ isOpen, onClose, defaultService = "Flex & L
                   <select
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
                   >
                     {servicesList.map((svc) => (
                       <option key={svc} value={svc}>
@@ -261,7 +261,7 @@ export default function QuoteModal({ isOpen, onClose, defaultService = "Flex & L
                   value={formData.dimensions}
                   onChange={(e) => setFormData({ ...formData, dimensions: e.target.value })}
                   placeholder="e.g. 10x4 ft Glow Sign Board, 1000 Visiting Cards, etc."
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base sm:text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
                 />
               </div>
 
@@ -275,7 +275,7 @@ export default function QuoteModal({ isOpen, onClose, defaultService = "Flex & L
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Describe what you want us to create, design, or print..."
-                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-all ${
+                  className={`w-full rounded-xl border px-3.5 py-2.5 text-base sm:text-sm outline-none transition-all ${
                     errors.message
                       ? "border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                       : "border-slate-200 focus:border-sky-500 focus:ring-1 focus:ring-sky-500"

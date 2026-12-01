@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Client Testimonials & Google Reviews | Ravi Arts Enterprises Kasna",
+  title: "Client Testimonials & Google Reviews in Kasna, Greater Noida",
   description:
     "Read genuine reviews and client testimonials for Ravi Arts Enterprises in Kasna, Greater Noida. Rated 4.9/5 stars for flex banners, LED glow sign boards, and 3D acrylic letters.",
   keywords: [

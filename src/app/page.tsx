@@ -512,7 +512,7 @@ export default function HomePage() {
 
           {/* Simple Clean Responsive Project Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {portfolioProjects.slice(0, 8).map((project) => (
+            {portfolioProjects.slice(0, 4).map((project) => (
               <div
                 key={project.id}
                 className="group relative flex flex-col overflow-hidden rounded-2xl bg-white border border-slate-200/90 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-sky-300"

@@ -82,7 +82,7 @@ export default function Footer() {
               <div className="flex items-center gap-2.5 sm:gap-3">
                 {/* Instagram */}
                 <a
-                  href="https://www.instagram.com/"
+                  href="https://www.instagram.com/raviarts.ent?lqvp=cjJhZzVkajZrdHlv&utm_source=qr"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
@@ -94,7 +94,7 @@ export default function Footer() {
 
                 {/* Facebook */}
                 <a
-                  href="https://www.facebook.com/"
+                  href="https://www.facebook.com/share/1d34ZGEqGf/?mibextid=wwXIfr"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "All Printing & Signage Services | Kasna Greater Noida | Ravi Arts Enterprises",
+  title: "All Printing & Signage Services in Kasna, Greater Noida",
   description:
     "Explore our complete range of printing and signage services in Kasna, Greater Noida: flex printing, LED glow sign boards, 3D acrylic letters, visiting cards, offset catalogues, vinyl wraps, and corporate gifts.",
   keywords: [
