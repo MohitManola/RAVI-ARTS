@@ -39,7 +39,7 @@ export default function HomeHeroBanner({
       className="relative w-full bg-white select-none overflow-hidden"
       aria-label="Home Hero Banner"
     >
-      <div className="relative w-full bg-white">
+      <div className="relative w-full bg-white min-h-[100vw] md:min-h-0">
         {/* Desktop / Tablet Background Banner (md and up) */}
         <div className="hidden md:block relative w-full aspect-[16/7] md:aspect-[1920/600] min-h-[480px] md:min-h-[540px] overflow-hidden bg-white touch-pan-y select-none [-webkit-touch-callout:none]">
           <Image
@@ -54,10 +54,10 @@ export default function HomeHeroBanner({
           />
         </div>
 
-        {/* Single Hero Content Block (top on mobile, left overlay on desktop) */}
-        <div className="relative px-4 pt-9 pb-0 md:p-0 md:absolute md:left-[6%] md:top-1/2 md:-translate-y-1/2 md:z-10 md:w-full md:max-w-[55%] lg:max-w-[50%] xl:max-w-[46%] flex flex-col justify-center">
+        {/* Single Hero Content Block (top ~60% on mobile over background image top fade, left overlay on desktop) */}
+        <div className="relative z-10 px-4 pt-11 pb-[60vw] min-[390px]:pb-[62vw] sm:pb-[54vw] md:p-0 md:pb-0 md:absolute md:left-[6%] md:top-1/2 md:-translate-y-1/2 md:w-full md:max-w-[55%] lg:max-w-[50%] xl:max-w-[46%] flex flex-col justify-center">
           {/* Kicker */}
-          <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 md:mb-3 whitespace-nowrap">
+          <div className="flex items-center gap-1.5 sm:gap-2 mb-3 md:mb-3 whitespace-nowrap">
             <span className="text-[clamp(0.5rem,2.45vw,0.65rem)] md:text-xs font-bold tracking-[0.02em] min-[414px]:tracking-wider md:tracking-widest text-sky-600 uppercase">
               ALL TYPES PRINTING, SIGNAGE &amp; GRAPHIC SOLUTIONS
             </span>
@@ -65,12 +65,12 @@ export default function HomeHeroBanner({
           </div>
 
           {/* Primary SEO Keyword H1 (normal heading size, scales cleanly to avoid multi-line bloat on mobile) */}
-          <h1 className="text-[clamp(0.8125rem,3.6vw,1rem)] md:text-xl font-extrabold text-slate-900 md:text-slate-800 tracking-tight leading-snug mb-1">
+          <h1 className="text-[clamp(0.8125rem,3.6vw,1rem)] md:text-xl font-extrabold text-slate-900 md:text-slate-800 tracking-tight leading-snug mb-2.5 md:mb-1">
             {heroHeading}
           </h1>
 
           {/* Brand Headline */}
-          <h2 className="text-[clamp(1.28rem,5.5vw,1.56rem)] md:text-[26px] lg:text-[32px] xl:text-[38px] font-black text-slate-900 tracking-tight leading-[1.15]">
+          <h2 className="text-[clamp(1.28rem,5.5vw,1.56rem)] md:text-[26px] lg:text-[32px] xl:text-[38px] font-black text-slate-900 tracking-tight leading-[1.26] md:leading-[1.15]">
             <span className="block">Where Quality Printing,</span>
             <span className="block">Signage and Graphics Meet</span>
             <span className="block bg-gradient-to-r from-sky-600 via-purple-600 to-rose-600 md:from-sky-600 md:via-rose-600 md:to-amber-500 bg-clip-text text-transparent">
@@ -79,7 +79,7 @@ export default function HomeHeroBanner({
           </h2>
 
           {/* Action Buttons: Explore Services, Contact, WhatsApp */}
-          <div className="mt-3.5 md:mt-6 flex items-center gap-1.5 min-[390px]:gap-2 sm:gap-3.5 md:flex-wrap">
+          <div className="mt-5 md:mt-6 flex items-center gap-1.5 min-[390px]:gap-2 sm:gap-3.5 md:flex-wrap">
             <Link
               href="/services"
               className="inline-flex items-center gap-1 sm:gap-2 rounded-full bg-sky-600 px-3 py-1.5 min-[390px]:px-4 min-[390px]:py-2 sm:px-5 sm:py-2.5 text-[11px] min-[390px]:text-xs sm:text-sm font-bold text-white shadow-md shadow-sky-600/30 hover:bg-sky-500 hover:shadow-lg hover:scale-105 active:scale-95 transition-all whitespace-nowrap cursor-pointer"
@@ -132,23 +132,23 @@ export default function HomeHeroBanner({
           </div>
         </div>
 
-        {/* Mobile Workshop Image with Integrated Bottom Trust Strip (below md) */}
-        <div className="block md:hidden bg-white">
-          <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-white touch-pan-y select-none [-webkit-touch-callout:none]">
+        {/* Mobile Background Image (1:1 unzoomed, bottom-aligned under text fade) + Integrated Bottom Trust Strip (below md) */}
+        <div className="block md:hidden pointer-events-none select-none touch-pan-y [-webkit-touch-callout:none]">
+          <div className="absolute inset-x-0 bottom-0 w-full aspect-square overflow-hidden bg-white">
             <Image
               src="/images/mobileBNR.jpeg"
               alt="Digital Printing Services - Wide-format CMYK printer, brochures, packaging boxes, and color swatches"
               fill
               priority
               draggable={false}
-              className="object-cover object-bottom pointer-events-none select-none"
+              className="object-contain object-bottom pointer-events-none select-none"
               sizes="100vw"
               quality={95}
             />
-            <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-white via-white/75 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-[44%] bg-gradient-to-b from-white via-white/95 to-transparent pointer-events-none" />
 
             {/* Compact Trust Strip overlaid inside bottom of hero image */}
-            <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-white via-white/90 to-transparent pt-6 pb-2.5 px-2 pointer-events-none">
+            <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-white via-white/90 to-transparent pt-5 pb-2.5 px-2 pointer-events-none">
               <div className="grid grid-cols-3 gap-1.5">
                 {trustFeatures.map((feat, idx) => {
                   const Icon = feat.icon;
