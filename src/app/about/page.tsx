@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import { WhyChooseRaviArts } from "@/components/ServiceBottomSections";
+import RotatingHeading from "@/components/RotatingHeading";
+import { PAGE_HEADINGS } from "@/data/headingRotations";
+
+export const dynamic = "force-dynamic";
 import {
   ShieldCheck,
   Zap,
@@ -116,9 +120,11 @@ export default function AboutPage() {
         <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10">
           <div className="max-w-2xl md:max-w-3xl">
             <div className="inline-flex items-center gap-2 mb-2.5">
-              <h1 className="text-base sm:text-lg font-bold tracking-wide text-sky-400">
-                Printing Company Greater Noida
-              </h1>
+              <RotatingHeading
+                pageKey="about"
+                headings={PAGE_HEADINGS.about}
+                className="text-base sm:text-lg font-bold tracking-wide text-sky-400"
+              />
               <span className="cmyk-gradient-bar" />
             </div>
             <h2 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl tracking-tight leading-tight">

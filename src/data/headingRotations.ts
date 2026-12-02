@@ -1,0 +1,92 @@
+export const PAGE_HEADINGS = {
+  home: [
+    "Digital Printing Services",
+    "Printing Shop Near Me",
+    "Printing Shop in Greater Noida",
+    "Best Printing Company in Greater Noida",
+    "Hire Professional Printing Company",
+  ],
+  about: [
+    "Printing Company Greater Noida",
+    "Trusted Printing Agency",
+    "Experienced Printing Service Provider",
+    "printing shop in Kasna",
+    "printing press in Greater Noida",
+  ],
+  "flex-printing": [
+    "Flex Banner Printing Services",
+    "Outdoor Advertising Printing",
+    "Large Format Digital Printing",
+    "Flex Printing Shop Near Me",
+    "Flex Printing Services Greater Noida",
+    "advertising agency in Greater Noida",
+  ],
+  "sign-boards": [
+    "Signage Company in Greater Noida",
+    "sign board near me",
+    "glow sign board design",
+    "LED Sign Board Greater Noida",
+    "Sign Board Maker Greater Noida",
+    "LED Sign Board Manufacturer Near Me",
+    "Custom Sign Board Installation Greater Noida",
+  ],
+  stationery: [
+    "Professional Visiting Card Printing Services",
+    "Business Stationery Printing Company",
+    "Visiting Cards Printing",
+    "bill book printing services",
+    "Custom Bill Book Printing Greater Noida",
+  ],
+  "offset-printing": [
+    "Offset Printing Services",
+    "Brochure Printing Services",
+    "Pamphlet Printing services",
+    "Menu Card Printing",
+    "Offset Printing company",
+    "Custom Document Printing",
+  ],
+  "acrylic-letters": [
+    "Acrylic Sign Board Manufacturer",
+    "3D Letter Signage Company",
+    "Acrylic Sign Board Maker Near Me",
+    "Custom Office Branding Boards",
+    "Metal Letter Signage",
+    "Custom Acrylic Sign Board Installation",
+  ],
+  "vinyl-printing": [
+    "Professional Vinyl Printing Services",
+    "Large Format Vinyl Printing Services",
+    "Custom Vinyl Sticker Printing Greater Noida",
+    "Eco Solvent Printing Company",
+    "Vehicle Branding",
+  ],
+  "graphic-design": [
+    "Graphic Design Company Greater Noida",
+    "Hire Graphic Designer Greater Noida",
+    "Logo and Branding Design Services",
+    "Affordable graphic Design Services",
+    "Social Media Creatives",
+  ],
+  "corporate-gifts": [
+    "Corporate Gifting Company Greater Noida",
+    "Customised T-Shirts",
+    "Customized Corporate Gifts Greater Noida",
+    "Branded Corporate Gift Printing Services",
+    "Printed Mugs",
+  ],
+  portfolio: [
+    "Explore Business Printing Portfolio",
+    "Custom Sign Board Project Gallery",
+    "Commercial Printing Projects Greater Noida",
+    "LED Sign Board Manufacturer Near Me",
+    "Professional Vinyl Printing Services",
+  ],
+  contact: [
+    "Book Professional Printing Services Near Me",
+    "Hire Trusted Printing Company Greater Noida",
+    "Trusted Printing Company Greater Noida",
+  ],
+} as const satisfies Record<string, readonly string[]>;
+
+export type PageHeadingKey = keyof typeof PAGE_HEADINGS;
+

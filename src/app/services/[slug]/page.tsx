@@ -10,6 +10,10 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { servicesData, getServiceBySlug } from "@/data/servicesData";
 import ServiceDetailActions from "@/components/ServiceDetailActions";
 import OtherServicesSlider from "@/components/OtherServicesSlider";
+import RotatingHeading from "@/components/RotatingHeading";
+import { PAGE_HEADINGS, type PageHeadingKey } from "@/data/headingRotations";
+
+export const dynamic = "force-dynamic";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -197,13 +201,19 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         <section className="bg-[#07172d] py-7 sm:py-12 lg:py-16 text-white border-b border-slate-800">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
-              
+
               {/* Left Column: Title, and Desktop Description / Meta / Actions */}
               <div className="lg:col-span-7 space-y-4">
                 <div className="space-y-1.5">
-                  <h1 className="text-sm sm:text-base md:text-lg font-bold tracking-wide text-sky-400">
-                    {service.primaryKeyword}
-                  </h1>
+                  <RotatingHeading
+                    pageKey={service.slug}
+                    headings={
+                      PAGE_HEADINGS[service.slug as PageHeadingKey] ?? [
+                        service.primaryKeyword,
+                      ]
+                    }
+                    className="text-sm sm:text-base md:text-lg font-bold tracking-wide text-sky-400"
+                  />
                   <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
                     {service.title}
                   </h2>
@@ -220,8 +230,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     <span>Turnaround: <strong className="text-white">{service.turnaround}</strong></span>
                     <span className="text-slate-600">•</span>
                     <span>Workshop: <strong className="text-white">Kasna, Greater Noida</strong></span>
-                    <span className="text-slate-600">•</span>
-                    <span>Fitting: <strong className="text-white">Delhi NCR</strong></span>
                   </div>
 
                   {/* Direct Action Buttons */}

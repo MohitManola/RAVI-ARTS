@@ -160,6 +160,14 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
           {/* Brand Logo */}
           <Link
             href="/"
+            onClick={() => {
+              setIsOpen(false);
+              setIsServicesOpen(false);
+              setIsSearchExpanded(false);
+              if (pathname === "/") {
+                window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+              }
+            }}
             className={`group items-center gap-3 shrink-0 flex ${isSearchExpanded
                 ? "invisible pointer-events-none md:visible md:pointer-events-auto"
                 : "visible"
@@ -346,7 +354,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
 
         {/* Mobile Menu Drawer */}
         {isOpen && (
-          <div className="border-b border-slate-200 bg-white px-4 pt-3 pb-6 shadow-2xl lg:hidden">
+          <div className="max-h-[calc(100dvh-72px)] overflow-y-auto border-b border-slate-200 bg-white px-4 pt-3 pb-6 shadow-2xl lg:hidden">
             {/* Mobile YouTube Style Search Bar */}
             <div className="mb-3.5">
               <YouTubeSearchBar onNavigate={() => setIsOpen(false)} isMobile />
@@ -357,6 +365,14 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                 <div key={link.name}>
                   <Link
                     href={link.href}
+                    onClick={() => {
+                      setIsOpen(false);
+                      setIsServicesOpen(false);
+                      setIsSearchExpanded(false);
+                      if (pathname === link.href) {
+                        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+                      }
+                    }}
                     className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-semibold transition-colors ${isActive(link.href)
                         ? "bg-sky-50 text-sky-600 font-bold"
                         : "text-slate-800 hover:bg-slate-50"

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { PAGE_HEADINGS } from "@/data/headingRotations";
 
 export interface WorkSlide {
   id: string;
@@ -76,11 +77,13 @@ export const SAMPLE_WORK_SLIDES: WorkSlide[] = [
 interface OurWorkHeroProps {
   slides?: WorkSlide[];
   onInspectCaseStudy?: (slide: WorkSlide) => void;
+  heroHeading?: string;
 }
 
 export default function OurWorkHero({
   slides = SAMPLE_WORK_SLIDES,
   onInspectCaseStudy,
+  heroHeading = PAGE_HEADINGS.portfolio[0],
 }: OurWorkHeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -149,7 +152,7 @@ export default function OurWorkHero({
         <div className="flex flex-col items-center text-center mb-4 sm:mb-8">
           <div className="inline-flex items-center gap-2 mb-1.5 sm:mb-2">
             <h1 className="text-sm sm:text-base font-bold tracking-wide text-sky-600">
-              Explore Business Printing Portfolio
+              {heroHeading}
             </h1>
             <span className="cmyk-gradient-bar" />
           </div>
@@ -316,11 +319,10 @@ export default function OurWorkHero({
                 className="py-1 px-0.5 cursor-pointer"
               >
                 <span
-                  className={`block h-2 rounded-full transition-all duration-500 ${
-                    isActive
-                      ? "w-7 sm:w-8 shadow-xs"
-                      : "w-2 bg-slate-300 hover:bg-slate-400"
-                  }`}
+                  className={`block h-2 rounded-full transition-all duration-500 ${isActive
+                    ? "w-7 sm:w-8 shadow-xs"
+                    : "w-2 bg-slate-300 hover:bg-slate-400"
+                    }`}
                   style={{
                     backgroundColor: isActive ? slide.accentColor : undefined,
                   }}

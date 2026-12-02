@@ -65,6 +65,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    google: "PX_2h_-h1jJF1YbMgeQFvpooHAdLcpQhu4u9y4ke_Ek",
+  },
   other: {
     "geo.region": "IN-UP",
     "geo.placename": "Kasna, Greater Noida",
