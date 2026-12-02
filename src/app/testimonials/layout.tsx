@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Client Testimonials & Google Reviews in Kasna, Greater Noida",
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
     "best rated sign maker greater noida",
   ],
   alternates: {
-    canonical: "https://raviartsenterprises.com/testimonials",
+    canonical: `${SITE_URL}/testimonials`,
   },
   openGraph: {
     title: "Client Testimonials & Google Reviews | Ravi Arts Enterprises",
     description:
       "See what our clients say about our printing quality, rapid turnaround, and professional signboard installations in Greater Noida.",
-    url: "https://raviartsenterprises.com/testimonials",
+    url: `${SITE_URL}/testimonials`,
     siteName: "Ravi Arts Enterprises",
     images: [
       {

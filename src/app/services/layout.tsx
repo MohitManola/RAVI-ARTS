@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "All Printing & Signage Services in Kasna, Greater Noida",
@@ -14,13 +15,13 @@ export const metadata: Metadata = {
     "ravi arts enterprises services",
   ],
   alternates: {
-    canonical: "https://raviartsenterprises.com/services",
+    canonical: `${SITE_URL}/services`,
   },
   openGraph: {
     title: "Printing & Signage Services in Kasna, Greater Noida | Ravi Arts Enterprises",
     description:
       "Direct factory printing services in Kasna, Greater Noida. Flex banners, LED signs, 3D acrylic letters, and stationery at wholesale rates.",
-    url: "https://raviartsenterprises.com/services",
+    url: `${SITE_URL}/services`,
     siteName: "Ravi Arts Enterprises",
     images: [
       {

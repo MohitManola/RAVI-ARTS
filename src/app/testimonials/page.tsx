@@ -12,6 +12,7 @@ import {
   Check,
 } from "lucide-react";
 import { GoogleIcon } from "@/components/SocialIcons";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export default function TestimonialsPage() {
   const [copiedId, setCopiedId] = useState<number | null>(null);
@@ -133,7 +134,7 @@ export default function TestimonialsPage() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "Ravi Arts Enterprises",
-    image: "https://raviartsenterprises.com/images/logo_1.png",
+    image: `${SITE_URL}/images/newLOGO.jpeg`,
     telephone: ["+91-9350036399", "+91-9971145089"],
     address: {
       "@type": "PostalAddress",

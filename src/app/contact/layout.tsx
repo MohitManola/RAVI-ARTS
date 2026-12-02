@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: {
@@ -17,13 +18,13 @@ export const metadata: Metadata = {
     "9971145089",
   ],
   alternates: {
-    canonical: "https://raviartsenterprises.com/contact",
+    canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
     title: "Contact Ravi Arts | Printing Company in Greater Noida",
     description:
       "Book professional printing services near you. Contact Ravi Arts Enterprises, a trusted printing company in Greater Noida, for a free quote. Call today!",
-    url: "https://raviartsenterprises.com/contact",
+    url: `${SITE_URL}/contact`,
     siteName: "Ravi Arts Enterprises",
     images: [
       {

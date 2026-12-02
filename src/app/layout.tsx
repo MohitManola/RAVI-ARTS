@@ -7,6 +7,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import FloatingCallButton from "@/components/FloatingCallButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import { QuoteProvider } from "@/context/QuoteContext";
+import { SITE_URL } from "@/lib/siteConfig";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +27,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://raviartsenterprises.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Digital Printing Services in Greater Noida | Ravi Arts",
     template: "%s | Ravi Arts Enterprises",
@@ -47,12 +48,12 @@ export const metadata: Metadata = {
     "Ravi Arts Enterprises",
     "commercial printing greater noida up",
   ],
-  authors: [{ name: "Ravi Arts Enterprises", url: "https://raviartsenterprises.com" }],
+  authors: [{ name: "Ravi Arts Enterprises", url: SITE_URL }],
   creator: "Ravi Arts Enterprises",
   publisher: "Ravi Arts Enterprises",
   category: "Printing & Signage Services",
   alternates: {
-    canonical: "https://raviartsenterprises.com",
+    canonical: SITE_URL,
   },
   robots: {
     index: true,
@@ -77,7 +78,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://raviartsenterprises.com",
+    url: SITE_URL,
     siteName: "Ravi Arts Enterprises",
     title: "Digital Printing Services in Greater Noida | Ravi Arts",
     description:
@@ -113,12 +114,12 @@ const organizationSchema = {
   "@graph": [
     {
       "@type": "LocalBusiness",
-      "@id": "https://raviartsenterprises.com/#organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "Ravi Arts Enterprises",
       alternateName: "Ravi Arts",
-      image: "https://raviartsenterprises.com/images/newLOGO.jpeg",
-      logo: "https://raviartsenterprises.com/images/newLOGO.jpeg",
-      url: "https://raviartsenterprises.com",
+      image: `${SITE_URL}/images/newLOGO.jpeg`,
+      logo: `${SITE_URL}/images/newLOGO.jpeg`,
+      url: SITE_URL,
       telephone: ["+91-9350036399", "+91-9971145089"],
       email: "raviarts29@gmail.com",
       priceRange: "₹₹",
@@ -171,13 +172,13 @@ const organizationSchema = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://raviartsenterprises.com/#website",
-      url: "https://raviartsenterprises.com",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: "Ravi Arts Enterprises",
-      publisher: { "@id": "https://raviartsenterprises.com/#organization" },
+      publisher: { "@id": `${SITE_URL}/#organization` },
       potentialAction: {
         "@type": "SearchAction",
-        target: "https://raviartsenterprises.com/services?q={search_term_string}",
+        target: `${SITE_URL}/services?q={search_term_string}`,
         "query-input": "required name=search_term_string",
       },
     },

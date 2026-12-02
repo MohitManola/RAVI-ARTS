@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: {
@@ -16,13 +17,13 @@ export const metadata: Metadata = {
     "ravi arts enterprises work",
   ],
   alternates: {
-    canonical: "https://raviartsenterprises.com/portfolio",
+    canonical: `${SITE_URL}/portfolio`,
   },
   openGraph: {
     title: "Our Work | Business Printing & Signage Portfolio | Ravi Arts",
     description:
       "Explore Ravi Arts Enterprises' portfolio of commercial printing projects in Greater Noida: LED sign boards, vinyl printing and custom signage.",
-    url: "https://raviartsenterprises.com/portfolio",
+    url: `${SITE_URL}/portfolio`,
     siteName: "Ravi Arts Enterprises",
     images: [
       {

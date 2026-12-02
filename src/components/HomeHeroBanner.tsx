@@ -41,20 +41,21 @@ export default function HomeHeroBanner({
     >
       <div className="relative w-full bg-white">
         {/* Desktop / Tablet Background Banner (md and up) */}
-        <div className="hidden md:block relative w-full aspect-[16/7] md:aspect-[1920/600] min-h-[480px] md:min-h-[540px] overflow-hidden bg-white">
+        <div className="hidden md:block relative w-full aspect-[16/7] md:aspect-[1920/600] min-h-[480px] md:min-h-[540px] overflow-hidden bg-white touch-pan-y select-none [-webkit-touch-callout:none]">
           <Image
             src="/images/HomeHeroBanner_1.png"
             alt="Digital Printing Services - Wide-format printing and signage studio at Ravi Arts Enterprises Greater Noida"
             fill
             priority
-            className="object-cover object-right select-none"
+            draggable={false}
+            className="object-cover object-right pointer-events-none select-none"
             sizes="100vw"
             quality={95}
           />
         </div>
 
         {/* Single Hero Content Block (top on mobile, left overlay on desktop) */}
-        <div className="relative px-4 pt-3.5 pb-1.5 md:p-0 md:absolute md:left-[6%] md:top-1/2 md:-translate-y-1/2 md:z-10 md:w-full md:max-w-[55%] lg:max-w-[50%] xl:max-w-[46%] flex flex-col justify-center">
+        <div className="relative px-4 pt-9 pb-0 md:p-0 md:absolute md:left-[6%] md:top-1/2 md:-translate-y-1/2 md:z-10 md:w-full md:max-w-[55%] lg:max-w-[50%] xl:max-w-[46%] flex flex-col justify-center">
           {/* Kicker */}
           <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 md:mb-3 whitespace-nowrap">
             <span className="text-[clamp(0.5rem,2.45vw,0.65rem)] md:text-xs font-bold tracking-[0.02em] min-[414px]:tracking-wider md:tracking-widest text-sky-600 uppercase">
@@ -131,38 +132,42 @@ export default function HomeHeroBanner({
           </div>
         </div>
 
-        {/* Mobile Workshop Image + Compact Trust Strip (below md) */}
+        {/* Mobile Workshop Image with Integrated Bottom Trust Strip (below md) */}
         <div className="block md:hidden bg-white">
-          <div className="relative w-full aspect-[16/11] sm:aspect-[16/10] overflow-hidden bg-white">
+          <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-white touch-pan-y select-none [-webkit-touch-callout:none]">
             <Image
               src="/images/mobileBNR.jpeg"
               alt="Digital Printing Services - Wide-format CMYK printer, brochures, packaging boxes, and color swatches"
               fill
               priority
-              className="object-cover object-bottom select-none"
+              draggable={false}
+              className="object-cover object-bottom pointer-events-none select-none"
               sizes="100vw"
               quality={95}
             />
             <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-white via-white/75 to-transparent pointer-events-none" />
-          </div>
 
-          <div className="grid grid-cols-3 gap-1.5 px-2 py-2.5 bg-white border-t border-slate-100">
-            {trustFeatures.map((feat, idx) => {
-              const Icon = feat.icon;
-              return (
-                <div
-                  key={feat.title}
-                  className={`flex flex-col items-center text-center gap-1 ${
-                    idx === 1 ? "border-x border-slate-200/80 px-1" : ""
-                  }`}
-                >
-                  <Icon className="h-4 w-4 text-slate-900 stroke-[1.8]" />
-                  <span className="text-[10.5px] min-[375px]:text-[11px] font-bold text-slate-900 leading-tight whitespace-nowrap">
-                    {feat.title}
-                  </span>
-                </div>
-              );
-            })}
+            {/* Compact Trust Strip overlaid inside bottom of hero image */}
+            <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-white via-white/90 to-transparent pt-6 pb-2.5 px-2 pointer-events-none">
+              <div className="grid grid-cols-3 gap-1.5">
+                {trustFeatures.map((feat, idx) => {
+                  const Icon = feat.icon;
+                  return (
+                    <div
+                      key={feat.title}
+                      className={`flex flex-col items-center text-center gap-1 ${
+                        idx === 1 ? "border-x border-slate-300/80 px-1" : ""
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 text-slate-900 stroke-[1.8]" />
+                      <span className="text-[10.5px] min-[375px]:text-[11px] font-bold text-slate-900 leading-tight whitespace-nowrap">
+                        {feat.title}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>

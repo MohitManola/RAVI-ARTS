@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_URL, SITE_HOST } from "@/lib/siteConfig";
 import {
   ShieldCheck,
   Lock,
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   description:
     "Official Privacy Policy of Ravi Arts Enterprises in Kasna, Greater Noida. Learn how we collect, use, store, and protect your personal details, artwork, and project information.",
   alternates: {
-    canonical: "https://raviartsenterprises.com/privacy-policy",
+    canonical: `${SITE_URL}/privacy-policy`,
   },
   robots: {
     index: true,
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     title: "Privacy Policy | Ravi Arts Enterprises",
     description:
       "How Ravi Arts Enterprises collects, handles, and safeguards customer details and print artwork.",
-    url: "https://raviartsenterprises.com/privacy-policy",
+    url: `${SITE_URL}/privacy-policy`,
     siteName: "Ravi Arts Enterprises",
     locale: "en_IN",
     type: "website",
@@ -82,7 +83,7 @@ export default function PrivacyPolicyPage() {
               </span>
             </h1>
             <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-              At Ravi Arts Enterprises, accessible from www.raviartsenterprises.com, we respect your
+              At Ravi Arts Enterprises, accessible from {SITE_HOST}, we respect your
               privacy and are committed to protecting your personal information.
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-slate-900/80 border border-slate-700/80 px-3.5 py-1 text-xs text-slate-300">
@@ -102,10 +103,10 @@ export default function PrivacyPolicyPage() {
               At <strong className="text-slate-900 font-bold">Ravi Arts Enterprises</strong>, accessible
               from{" "}
               <a
-                href="https://www.raviartsenterprises.com"
+                href={SITE_URL}
                 className="text-sky-600 font-semibold hover:underline"
               >
-                www.raviartsenterprises.com
+                {SITE_HOST}
               </a>
               , we respect your privacy and are committed to protecting your personal information. This
               Privacy Policy explains how we collect, use, store, and protect your information when you
@@ -375,10 +376,10 @@ export default function PrivacyPolicyPage() {
                   <span>
                     Website:{" "}
                     <a
-                      href="https://www.raviartsenterprises.com"
+                      href={SITE_URL}
                       className="text-sky-400 hover:underline"
                     >
-                      www.raviartsenterprises.com
+                      {SITE_HOST}
                     </a>
                   </span>
                 </div>

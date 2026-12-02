@@ -12,6 +12,7 @@ import ServiceDetailActions from "@/components/ServiceDetailActions";
 import OtherServicesSlider from "@/components/OtherServicesSlider";
 import RotatingHeading from "@/components/RotatingHeading";
 import { PAGE_HEADINGS, type PageHeadingKey } from "@/data/headingRotations";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: service.metaDescription,
     keywords: service.keywords,
     alternates: {
-      canonical: `https://raviartsenterprises.com/services/${service.slug}`,
+      canonical: `${SITE_URL}/services/${service.slug}`,
     },
     robots: {
       index: true,
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: service.metaTitle,
       description: service.metaDescription,
-      url: `https://raviartsenterprises.com/services/${service.slug}`,
+      url: `${SITE_URL}/services/${service.slug}`,
       siteName: "Ravi Arts Enterprises",
       images: [
         {
@@ -101,19 +102,19 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://raviartsenterprises.com",
+            item: SITE_URL,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Services",
-            item: "https://raviartsenterprises.com/services",
+            item: `${SITE_URL}/services`,
           },
           {
             "@type": "ListItem",
             position: 3,
             name: service.title,
-            item: `https://raviartsenterprises.com/services/${service.slug}`,
+            item: `${SITE_URL}/services/${service.slug}`,
           },
         ],
       },
@@ -123,7 +124,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         provider: {
           "@type": "LocalBusiness",
           name: "Ravi Arts Enterprises",
-          image: "https://raviartsenterprises.com/images/newLOGO.jpeg",
+          image: `${SITE_URL}/images/newLOGO.jpeg`,
           telephone: ["+91-9350036399", "+91-9971145089"],
           address: {
             "@type": "PostalAddress",

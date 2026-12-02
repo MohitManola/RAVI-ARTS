@@ -1,9 +1,10 @@
 import { servicesData } from "@/data/servicesData";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  const baseUrl = "https://raviartsenterprises.com";
+  const baseUrl = SITE_URL;
 
   const lines = [
     "# Ravi Arts Enterprises",

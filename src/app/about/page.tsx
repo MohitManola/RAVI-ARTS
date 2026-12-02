@@ -5,6 +5,7 @@ import AnimatedCounter from "@/components/AnimatedCounter";
 import { WhyChooseRaviArts } from "@/components/ServiceBottomSections";
 import RotatingHeading from "@/components/RotatingHeading";
 import { PAGE_HEADINGS } from "@/data/headingRotations";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 import {
@@ -36,13 +37,13 @@ export const metadata: Metadata = {
     "in-house printing press delhi ncr",
   ],
   alternates: {
-    canonical: "https://raviartsenterprises.com/about",
+    canonical: `${SITE_URL}/about`,
   },
   openGraph: {
     title: "About Ravi Arts | Printing Company in Greater Noida",
     description:
       "Ravi Arts Enterprises is a trusted printing agency in Kasna, Greater Noida. Our experienced team runs a full-service printing press for businesses.",
-    url: "https://raviartsenterprises.com/about",
+    url: `${SITE_URL}/about`,
     siteName: "Ravi Arts Enterprises",
     images: [
       {

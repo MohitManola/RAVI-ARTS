@@ -2,13 +2,14 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, Phone, Mail, MapPin, Clock, Globe } from "lucide-react";
+import { SITE_URL, SITE_HOST } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
     "Clear, straightforward Terms & Conditions for printing, signage, artwork approval, payments, and delivery at Ravi Arts Enterprises, Kasna, Greater Noida.",
   alternates: {
-    canonical: "https://raviartsenterprises.com/terms-and-conditions",
+    canonical: `${SITE_URL}/terms-and-conditions`,
   },
   robots: {
     index: true,
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     title: "Terms & Conditions | Ravi Arts Enterprises",
     description:
       "Service terms covering print estimates, proof approval, timelines, and delivery at Ravi Arts Enterprises.",
-    url: "https://raviartsenterprises.com/terms-and-conditions",
+    url: `${SITE_URL}/terms-and-conditions`,
     siteName: "Ravi Arts Enterprises",
     locale: "en_IN",
     type: "website",
@@ -295,10 +296,10 @@ export default function TermsAndConditionsPage() {
                   <span>
                     Website:{" "}
                     <a
-                      href="https://www.raviartsenterprises.com"
+                      href={SITE_URL}
                       className="text-sky-400 hover:underline"
                     >
-                      www.raviartsenterprises.com
+                      {SITE_HOST}
                     </a>
                   </span>
                 </div>
