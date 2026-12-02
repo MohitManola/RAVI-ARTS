@@ -143,7 +143,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
 
         {/* Main Navbar */}
         <div
-          className={`relative mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 lg:px-8 ${scrolled ? "py-2.5 min-h-[64px]" : "py-3.5 min-h-[72px] sm:min-h-[76px]"
+          className={`relative mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 lg:px-8 ${scrolled ? "py-2.5 min-h-[64px]" : "py-2.5 min-h-[64px] sm:py-3.5 sm:min-h-[76px]"
             }`}
         >
           {/* Mobile Full-Width Search Takeover (Covers Logo and Header for Perfect Space) */}

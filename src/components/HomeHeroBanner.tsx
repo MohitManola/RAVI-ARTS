@@ -54,22 +54,22 @@ export default function HomeHeroBanner({
         </div>
 
         {/* Single Hero Content Block (top on mobile, left overlay on desktop) */}
-        <div className="relative px-4 pt-4 pb-2 md:p-0 md:absolute md:left-[6%] md:top-1/2 md:-translate-y-1/2 md:z-10 md:w-full md:max-w-[55%] lg:max-w-[50%] xl:max-w-[46%] flex flex-col justify-center">
+        <div className="relative px-4 pt-3.5 pb-1.5 md:p-0 md:absolute md:left-[6%] md:top-1/2 md:-translate-y-1/2 md:z-10 md:w-full md:max-w-[55%] lg:max-w-[50%] xl:max-w-[46%] flex flex-col justify-center">
           {/* Kicker */}
           <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 md:mb-3 whitespace-nowrap">
-            <span className="text-[8.5px] min-[375px]:text-[9.5px] min-[414px]:text-[10px] md:text-xs font-bold tracking-[0.02em] min-[390px]:tracking-wide min-[414px]:tracking-wider md:tracking-widest text-sky-600 uppercase">
+            <span className="text-[clamp(0.5rem,2.45vw,0.65rem)] md:text-xs font-bold tracking-[0.02em] min-[414px]:tracking-wider md:tracking-widest text-sky-600 uppercase">
               ALL TYPES PRINTING, SIGNAGE &amp; GRAPHIC SOLUTIONS
             </span>
-            <span className="cmyk-gradient-bar !w-8 min-[390px]:!w-10 md:!w-12 shrink-0" />
+            <span className="inline-flex h-1 w-8 min-[390px]:w-11 md:w-12 rounded-full cmyk-gradient-line shrink-0" />
           </div>
 
-          {/* Primary SEO Keyword H1 (normal heading size, not too big) */}
-          <h1 className="text-[15px] min-[390px]:text-base sm:text-lg md:text-xl font-extrabold text-slate-900 md:text-slate-800 tracking-tight mb-1">
+          {/* Primary SEO Keyword H1 (normal heading size, scales cleanly to avoid multi-line bloat on mobile) */}
+          <h1 className="text-[clamp(0.8125rem,3.6vw,1rem)] md:text-xl font-extrabold text-slate-900 md:text-slate-800 tracking-tight leading-snug mb-1">
             {heroHeading}
           </h1>
 
           {/* Brand Headline */}
-          <h2 className="text-[21px] min-[375px]:text-[22px] min-[400px]:text-[23.5px] min-[430px]:text-[25px] md:text-[26px] lg:text-[32px] xl:text-[38px] font-black text-slate-900 tracking-tight leading-[1.16] md:leading-[1.15]">
+          <h2 className="text-[clamp(1.28rem,5.5vw,1.56rem)] md:text-[26px] lg:text-[32px] xl:text-[38px] font-black text-slate-900 tracking-tight leading-[1.15]">
             <span className="block">Where Quality Printing,</span>
             <span className="block">Signage and Graphics Meet</span>
             <span className="block bg-gradient-to-r from-sky-600 via-purple-600 to-rose-600 md:from-sky-600 md:via-rose-600 md:to-amber-500 bg-clip-text text-transparent">
@@ -78,10 +78,10 @@ export default function HomeHeroBanner({
           </h2>
 
           {/* Action Buttons: Explore Services, Contact, WhatsApp */}
-          <div className="mt-3.5 md:mt-6 flex flex-wrap items-center gap-1.5 min-[390px]:gap-2 sm:gap-3.5">
+          <div className="mt-3.5 md:mt-6 flex items-center gap-1.5 min-[390px]:gap-2 sm:gap-3.5 md:flex-wrap">
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-sky-600 px-3.5 py-2 min-[390px]:px-4 sm:px-5 sm:py-2.5 text-[11.5px] min-[390px]:text-xs sm:text-sm font-bold text-white shadow-md shadow-sky-600/30 hover:bg-sky-500 hover:shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1 sm:gap-2 rounded-full bg-sky-600 px-3 py-1.5 min-[390px]:px-4 min-[390px]:py-2 sm:px-5 sm:py-2.5 text-[11px] min-[390px]:text-xs sm:text-sm font-bold text-white shadow-md shadow-sky-600/30 hover:bg-sky-500 hover:shadow-lg hover:scale-105 active:scale-95 transition-all whitespace-nowrap cursor-pointer"
             >
               <span>Explore Services</span>
               <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -89,7 +89,7 @@ export default function HomeHeroBanner({
 
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-slate-200 md:border-slate-300 bg-white/95 backdrop-blur-md px-3.5 py-2 min-[390px]:px-4 sm:px-5 sm:py-2.5 text-[11.5px] min-[390px]:text-xs sm:text-sm font-semibold text-slate-800 shadow-sm hover:bg-white hover:border-slate-400 hover:scale-105 active:scale-95 transition-all"
+              className="inline-flex items-center justify-center rounded-full border border-slate-200 md:border-slate-300 bg-white/95 backdrop-blur-md px-3 py-1.5 min-[390px]:px-4 min-[390px]:py-2 sm:px-5 sm:py-2.5 text-[11px] min-[390px]:text-xs sm:text-sm font-semibold text-slate-800 shadow-sm hover:bg-white hover:border-slate-400 hover:scale-105 active:scale-95 transition-all whitespace-nowrap"
             >
               Contact
             </Link>
@@ -98,7 +98,7 @@ export default function HomeHeroBanner({
               href="https://wa.me/919350036399?text=Hello%20Ravi%20Arts%20Enterprises%2C%20I%20would%20like%20to%20inquire%20about%20your%20printing%20and%20signage%20services."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-emerald-500/30 bg-emerald-50 px-3 py-2 min-[390px]:px-3.5 sm:px-4 sm:py-2.5 text-[11.5px] min-[390px]:text-xs sm:text-sm font-bold text-emerald-700 shadow-sm hover:bg-[#25D366] hover:text-white hover:border-[#25D366] hover:shadow-md hover:scale-105 active:scale-95 transition-all group"
+              className="inline-flex items-center gap-1 min-[390px]:gap-1.5 sm:gap-2 rounded-full border border-emerald-500/30 bg-emerald-50 px-2.5 py-1.5 min-[390px]:px-3.5 min-[390px]:py-2 sm:px-4 sm:py-2.5 text-[11px] min-[390px]:text-xs sm:text-sm font-bold text-emerald-700 shadow-sm hover:bg-[#25D366] hover:text-white hover:border-[#25D366] hover:shadow-md hover:scale-105 active:scale-95 transition-all whitespace-nowrap group"
             >
               <WhatsAppIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#25D366] group-hover:text-white transition-colors" />
               <span>WhatsApp</span>
@@ -133,7 +133,7 @@ export default function HomeHeroBanner({
 
         {/* Mobile Workshop Image + Compact Trust Strip (below md) */}
         <div className="block md:hidden bg-white">
-          <div className="relative w-full aspect-[14/10] sm:aspect-[16/10] overflow-hidden bg-white">
+          <div className="relative w-full aspect-[16/11] sm:aspect-[16/10] overflow-hidden bg-white">
             <Image
               src="/images/mobileBNR.jpeg"
               alt="Digital Printing Services - Wide-format CMYK printer, brochures, packaging boxes, and color swatches"
@@ -143,7 +143,7 @@ export default function HomeHeroBanner({
               sizes="100vw"
               quality={95}
             />
-            <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-white via-white/75 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-white via-white/75 to-transparent pointer-events-none" />
           </div>
 
           <div className="grid grid-cols-3 gap-1.5 px-2 py-2.5 bg-white border-t border-slate-100">
