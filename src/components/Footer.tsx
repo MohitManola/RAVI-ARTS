@@ -48,12 +48,12 @@ export default function Footer() {
           {/* Column 1: Brand (Colorful Logo + Tagline + CMYK Bar + Follow Us) */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-3.5 sm:space-y-4">
             <Link href="/" className="inline-flex items-center gap-3.5 sm:gap-4 group">
-              <div className="relative h-14 w-14 sm:h-20 sm:w-20 overflow-hidden rounded-2xl bg-white p-2 ring-2 ring-white/20 shrink-0 shadow-xl transition-transform duration-300 group-hover:scale-105">
+              <div className="relative h-14 w-14 sm:h-20 sm:w-20 overflow-hidden rounded-2xl bg-white ring-2 ring-white/20 shrink-0 shadow-xl transition-transform duration-300 group-hover:scale-105">
                 <Image
-                  src="/images/logo_1.png"
+                  src="/images/newLOGO.jpeg"
                   alt="Ravi Arts Enterprises Logo"
                   fill
-                  className="object-contain p-0.5"
+                  className="object-contain scale-[1.18]"
                   sizes="(max-width: 640px) 56px, 80px"
                 />
               </div>

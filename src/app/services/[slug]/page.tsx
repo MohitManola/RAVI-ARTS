@@ -119,7 +119,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         provider: {
           "@type": "LocalBusiness",
           name: "Ravi Arts Enterprises",
-          image: "https://raviartsenterprises.com/images/logo_1.png",
+          image: "https://raviartsenterprises.com/images/newLOGO.jpeg",
           telephone: ["+91-9350036399", "+91-9971145089"],
           address: {
             "@type": "PostalAddress",
@@ -194,14 +194,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         {/* =========================================================================
             HERO SECTION: Clean, High-Contrast & Authentic
            ========================================================================= */}
-        <section className="bg-[#07172d] py-10 sm:py-14 lg:py-16 text-white border-b border-slate-800">
+        <section className="bg-[#07172d] py-7 sm:py-12 lg:py-16 text-white border-b border-slate-800">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
               
-              {/* Left Column: Title, Description, Meta & Direct Actions */}
+              {/* Left Column: Title, and Desktop Description / Meta / Actions */}
               <div className="lg:col-span-7 space-y-4">
                 <div className="space-y-1.5">
-                  <h1 className="text-base sm:text-lg font-bold tracking-wide text-sky-400">
+                  <h1 className="text-sm sm:text-base md:text-lg font-bold tracking-wide text-sky-400">
                     {service.primaryKeyword}
                   </h1>
                   <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
@@ -209,22 +209,25 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   </h2>
                 </div>
 
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
-                  {service.heroDescription}
-                </p>
+                {/* Hidden in Mobile View per clean layout preference, visible on Desktop */}
+                <div className="hidden md:block space-y-4">
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+                    {service.heroDescription}
+                  </p>
 
-                {/* Practical Meta Strip */}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-300 pt-1">
-                  <span>Turnaround: <strong className="text-white">{service.turnaround}</strong></span>
-                  <span className="text-slate-600">•</span>
-                  <span>Workshop: <strong className="text-white">Kasna, Greater Noida</strong></span>
-                  <span className="text-slate-600">•</span>
-                  <span>Fitting: <strong className="text-white">Delhi NCR</strong></span>
-                </div>
+                  {/* Practical Meta Strip */}
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-300 pt-1">
+                    <span>Turnaround: <strong className="text-white">{service.turnaround}</strong></span>
+                    <span className="text-slate-600">•</span>
+                    <span>Workshop: <strong className="text-white">Kasna, Greater Noida</strong></span>
+                    <span className="text-slate-600">•</span>
+                    <span>Fitting: <strong className="text-white">Delhi NCR</strong></span>
+                  </div>
 
-                {/* Direct Action Buttons */}
-                <div className="pt-2">
-                  <ServiceDetailActions serviceTitle={service.title} />
+                  {/* Direct Action Buttons */}
+                  <div className="pt-2">
+                    <ServiceDetailActions serviceTitle={service.title} />
+                  </div>
                 </div>
               </div>
 
@@ -250,38 +253,39 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             PRODUCTS & CAPABILITIES CATALOG
            ========================================================================= */}
         {service.offerings && service.offerings.length > 0 && (
-          <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
+          <section className="py-8 sm:py-14 lg:py-16 bg-white border-b border-slate-200">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="max-w-2xl mb-8">
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              <div className="max-w-2xl mb-5 sm:mb-8">
+                <h2 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                   Products &amp; Capabilities Included
                 </h2>
-                <p className="text-sm text-slate-600 mt-2">
-                  Fabricated in-house at our Kasna workshop. Inquire directly for custom dimensions, materials, and bulk rates.
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 sm:mt-2">
+                  Fabricated in-house at our Kasna workshop. Tap any item to inquire directly on WhatsApp.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs sm:overflow-visible sm:bg-transparent sm:border-0 sm:divide-y-0 sm:rounded-none sm:shadow-none sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-3.5">
                 {service.offerings.map((item, idx) => (
-                  <div
+                  <a
                     key={idx}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 hover:border-slate-300 hover:shadow-xs transition-all"
+                    href={`https://wa.me/919350036399?text=Hello%20Ravi%20Arts%20Enterprises,%20I%20would%20like%20to%20inquire%20about%20${encodeURIComponent(item)}%20under%20${encodeURIComponent(service.title)}.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Inquire about ${item} on WhatsApp`}
+                    aria-label={`Inquire about ${item} on WhatsApp`}
+                    className="group flex items-center justify-between gap-3 px-4 py-3 sm:p-4 bg-white sm:rounded-xl sm:border sm:border-slate-200 hover:bg-slate-50/80 sm:hover:bg-white sm:hover:border-slate-300 sm:hover:shadow-xs transition-all"
                   >
-                    <span className="text-sm sm:text-base font-bold text-slate-900">
-                      {item}
-                    </span>
-                    <a
-                      href={`https://wa.me/919350036399?text=Hello%20Ravi%20Arts%20Enterprises,%20I%20would%20like%20to%20inquire%20about%20${encodeURIComponent(item)}%20under%20${encodeURIComponent(service.title)}.`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={`Inquire about ${item} on WhatsApp`}
-                      aria-label={`Inquire about ${item} on WhatsApp`}
-                      className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors"
-                    >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="h-1.5 w-1.5 rounded-full bg-sky-600 shrink-0 sm:hidden" />
+                      <span className="text-[13px] sm:text-base font-bold text-slate-900 group-hover:text-sky-700 transition-colors truncate sm:whitespace-normal">
+                        {item}
+                      </span>
+                    </div>
+                    <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full sm:rounded-lg border border-emerald-200/80 bg-emerald-50 p-1.5 sm:px-3 sm:py-1.5 text-xs font-semibold text-emerald-800 group-hover:bg-emerald-100 transition-colors">
                       <WhatsAppIcon className="h-3.5 w-3.5 fill-[#25D366]" />
-                      <span>Inquire</span>
-                    </a>
-                  </div>
+                      <span className="hidden sm:inline">Inquire</span>
+                    </span>
+                  </a>
                 ))}
               </div>
             </div>

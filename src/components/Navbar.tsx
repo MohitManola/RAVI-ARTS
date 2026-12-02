@@ -165,13 +165,13 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                 : "visible"
               }`}
           >
-            <div className="relative h-11 w-11 sm:h-12 sm:w-12 overflow-hidden rounded-xl bg-white p-0.5 shadow-2xs border border-slate-100/80 transition-transform duration-300 group-hover:scale-105">
+            <div className="relative h-11 w-11 sm:h-12 sm:w-12 overflow-hidden rounded-xl bg-white shadow-2xs border border-slate-100/80 transition-transform duration-300 group-hover:scale-105">
               <Image
-                src="/images/logo_1.png"
+                src="/images/newLOGO.jpeg"
                 alt="Ravi Arts Enterprises Logo"
-                width={48}
-                height={48}
-                className="object-contain"
+                fill
+                sizes="48px"
+                className="object-contain scale-[1.2]"
                 priority
               />
             </div>
