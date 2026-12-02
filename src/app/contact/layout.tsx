@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us - Kasna Workshop Location & Phone Numbers",
+  title: {
+    absolute: "Contact Ravi Arts | Printing Company in Greater Noida",
+  },
   description:
-    "Get in touch with Ravi Arts Enterprises in Kasna, Greater Noida. Call +91 93500 36399 or +91 99711 45089, visit our workshop, or request a fast WhatsApp quote for all printing and signage requirements.",
+    "Book professional printing services near you. Contact Ravi Arts Enterprises, a trusted printing company in Greater Noida, for a free quote. Call today!",
   keywords: [
+    "Book Professional Printing Services Near Me",
     "contact ravi arts enterprises",
     "ravi arts enterprises phone number",
     "printing press kasna address",
@@ -17,9 +20,9 @@ export const metadata: Metadata = {
     canonical: "https://raviartsenterprises.com/contact",
   },
   openGraph: {
-    title: "Contact Ravi Arts Enterprises | Kasna, Greater Noida",
+    title: "Contact Ravi Arts | Printing Company in Greater Noida",
     description:
-      "Direct factory contact for printing and sign board orders. Phone: +91-9350036399 / +91-9971145089. Located in Kasna, Greater Noida.",
+      "Book professional printing services near you. Contact Ravi Arts Enterprises, a trusted printing company in Greater Noida, for a free quote. Call today!",
     url: "https://raviartsenterprises.com/contact",
     siteName: "Ravi Arts Enterprises",
     images: [
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
         url: "/images/hero-showcase.webp",
         width: 1200,
         height: 630,
-        alt: "Contact Ravi Arts Enterprises",
+        alt: "Book Professional Printing Services Near Me - Contact Ravi Arts Enterprises",
       },
     ],
     locale: "en_IN",
@@ -35,9 +38,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Ravi Arts Enterprises | Kasna Greater Noida",
+    title: "Contact Ravi Arts | Printing Company in Greater Noida",
     description:
-      "Call or visit our Kasna workshop for fast quotes on flex banners, LED signs, and 3D letters.",
+      "Book professional printing services near you. Contact Ravi Arts Enterprises, a trusted printing company in Greater Noida, for a free quote. Call today!",
     images: ["/images/hero-showcase.webp"],
   },
 };

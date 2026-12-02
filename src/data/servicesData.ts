@@ -3,6 +3,7 @@ export interface ServiceItemData {
   id: string;
   title: string;
   subtitle: string;
+  primaryKeyword: string;
   metaTitle: string;
   metaDescription: string;
   keywords: string[];
@@ -27,9 +28,11 @@ export const servicesData: ServiceItemData[] = [
     id: "flex-printing",
     title: "Flex & Large Format Printing",
     subtitle: "Outdoor Banners, Flex Hoardings, Star Flex & Backlit Films",
-    metaTitle: "Best Flex Printing in Kasna, Greater Noida, Noida, Delhi NCR, UP | Near Me",
-    metaDescription: "Best flex printing services in Kasna, Greater Noida, Noida, Delhi NCR, UP & near me. High-resolution frontlit, backlit, star flex banners, and roadside hoardings at direct factory wholesale rates.",
+    primaryKeyword: "Flex Banner Printing Services",
+    metaTitle: "Flex Banner Printing Services in Greater Noida | Ravi Arts",
+    metaDescription: "Get flex banner printing and large format digital printing for outdoor advertising from Ravi Arts Enterprises, Greater Noida. Order now!",
     keywords: [
+      "Flex Banner Printing Services",
       "best flex printing in kasna",
       "best flex printing in greater noida",
       "flex printing in noida",
@@ -131,9 +134,11 @@ export const servicesData: ServiceItemData[] = [
     id: "sign-boards",
     title: "Sign Boards & Signage Solutions",
     subtitle: "Glow Sign Boards, Acrylic LED Letters, 3D ACP Panels",
-    metaTitle: "Best LED Sign Boards & Signage in Kasna, Greater Noida, Noida, Delhi NCR, UP | Near Me",
-    metaDescription: "Best sign board manufacturer in Kasna, Greater Noida, Noida, Delhi NCR, UP & near me. Custom LED glow signs, 3D ACP frontages, acrylic letter boards, and retail shop signage with on-site installation.",
+    primaryKeyword: "Signage Company in Greater Noida",
+    metaTitle: "Signage Company in Greater Noida | Ravi Arts",
+    metaDescription: "Ravi Arts Enterprises is a signage company in Greater Noida making LED, glow and custom sign boards with expert installation. Get a free quote today!",
     keywords: [
+      "Signage Company in Greater Noida",
       "best sign boards in kasna",
       "best sign board in greater noida",
       "sign boards in noida",
@@ -238,9 +243,11 @@ export const servicesData: ServiceItemData[] = [
     id: "stationery",
     title: "Visiting Cards & Business Stationery",
     subtitle: "Premium Business Cards, Letterheads, Envelopes & ID Cards",
-    metaTitle: "Best Visiting Cards & Stationery Printing in Kasna, Greater Noida, Noida, Delhi NCR, UP | Near Me",
-    metaDescription: "Best visiting cards and corporate stationery printing in Kasna, Greater Noida, Noida, Delhi NCR, UP & near me. Velvet touch, matte lamination, spot UV, letterheads, bill books, and ID cards.",
+    primaryKeyword: "Professional Visiting Card Printing Services",
+    metaTitle: "Visiting Card Printing in Greater Noida | Ravi Arts",
+    metaDescription: "Professional visiting card printing, bill books and business stationery in Greater Noida. Custom designs, sharp quality, fast delivery. Order from Ravi Arts.",
     keywords: [
+      "Professional Visiting Card Printing Services",
       "best visiting cards printing in kasna",
       "best visiting cards in greater noida",
       "visiting cards in noida",
@@ -344,9 +351,11 @@ export const servicesData: ServiceItemData[] = [
     id: "offset-printing",
     title: "Offset & Digital Printing",
     subtitle: "Multi-Page Brochures, Product Catalogues, Flyers & Booklets",
-    metaTitle: "Best Offset & Digital Printing in Kasna, Greater Noida, Noida, Delhi NCR, UP | Near Me",
-    metaDescription: "Best offset printing and digital printing services in Kasna, Delhi, Noida, UP, NCR, Greater Noida & near me. Bulk product catalogues, brochures, flyers, pamphlets, and booklet printing at wholesale factory rates.",
+    primaryKeyword: "Offset Printing Services",
+    metaTitle: "Offset Printing Services in Greater Noida | Ravi Arts",
+    metaDescription: "Ravi Arts Enterprises is an offset printing company in Greater Noida for brochures, pamphlets, menu cards and custom documents. Bulk orders welcome.",
     keywords: [
+      "Offset Printing Services",
       "best offset printing in kasna",
       "best offset printing in greater noida",
       "best offset printing in delhi",
@@ -451,9 +460,11 @@ export const servicesData: ServiceItemData[] = [
     id: "acrylic-letters",
     title: "Acrylic & 3D Letter Boards",
     subtitle: "Precision Laser Cut Indoor & Outdoor Corporate 3D Letters",
-    metaTitle: "Best Acrylic Letters & 3D Sign Boards in Kasna, Greater Noida, Noida, Delhi NCR, UP | Near Me",
-    metaDescription: "Best acrylic-letters printing & 3D sign board fabrication in Kasna, Delhi, Noida, UP, NCR, Greater Noida & near me. Laser-cut cast acrylic, LED backlit halo letters, metal letters, and reception signage.",
+    primaryKeyword: "Acrylic Sign Board Manufacturer",
+    metaTitle: "Acrylic Sign Board Manufacturer in Greater Noida | Ravi Arts",
+    metaDescription: "Custom acrylic sign boards, 3D letter and metal letter signage for offices and shops in Greater Noida, made and installed by Ravi Arts. Get a quote.",
     keywords: [
+      "Acrylic Sign Board Manufacturer",
       "best acrylic-letters printing in kasna",
       "best acrylic-letters printing in delhi",
       "best acrylic-letters printing in noida",
@@ -559,9 +570,11 @@ export const servicesData: ServiceItemData[] = [
     id: "vinyl-printing",
     title: "Eco-Solvent & Vinyl Printing",
     subtitle: "Die-Cut Stickers, Vehicle Wraps, Frosted Glass & Wall Decals",
-    metaTitle: "Best Vinyl Printing & Frosted Film in Kasna, Greater Noida, Noida, Delhi NCR, UP | Near Me",
-    metaDescription: "Best vinyl printing services in Kasna, Delhi, Noida, UP, NCR, Greater Noida & near me. Custom die-cut stickers, frosted window films, vehicle wrap branding, and one-way vision graphics.",
+    primaryKeyword: "Professional Vinyl Printing Services",
+    metaTitle: "Vinyl & Eco-Solvent Printing in Greater Noida | Ravi Arts",
+    metaDescription: "Large format vinyl printing, custom vinyl stickers and vehicle branding using eco-solvent technology in Greater Noida. Durable prints by Ravi Arts.",
     keywords: [
+      "Professional Vinyl Printing Services",
       "best vinyl printing in kasna",
       "best vinyl printing in greater noida",
       "best vinyl printing in delhi",
@@ -666,9 +679,11 @@ export const servicesData: ServiceItemData[] = [
     id: "graphic-design",
     title: "Branding & Graphic Design",
     subtitle: "Logo Creation, Brand Guidelines, Marketing Collateral & Social Kits",
-    metaTitle: "Best Graphic Design & Branding Studio in Kasna, Greater Noida, Noida, Delhi NCR, UP | Near Me",
-    metaDescription: "Best graphic design and branding agency in Kasna, Delhi, Noida, UP, NCR, Greater Noida & near me. Custom logo design, brand identity, packaging, brochure layouts, and print-ready vector artwork.",
+    primaryKeyword: "Graphic Design Company Greater Noida",
+    metaTitle: "Graphic Design Company in Greater Noida | Ravi Arts",
+    metaDescription: "Hire an expert graphic designer in Greater Noida for logos, branding and social media creatives. Affordable design services from Ravi Arts Enterprises.",
     keywords: [
+      "Graphic Design Company Greater Noida",
       "best graphic design in kasna",
       "best graphic design in greater noida",
       "best graphic design in delhi",
@@ -774,9 +789,11 @@ export const servicesData: ServiceItemData[] = [
     id: "corporate-gifts",
     title: "Corporate Gifts & Promotional Products",
     subtitle: "Custom Mugs, T-Shirts, Pens, Diaries, Bags & Executive Gift Kits",
-    metaTitle: "Best Corporate Gifts & Promotional Products in Kasna, Greater Noida, Noida, Delhi NCR, UP | Near Me",
-    metaDescription: "Best corporate gifts and promotional merchandise in Kasna, Delhi, Noida, UP, NCR, Greater Noida & near me. Custom printed t-shirts, ceramic mugs, laser-engraved metal pens, leather diaries, and employee welcome kits.",
+    primaryKeyword: "Corporate Gifting Company Greater Noida",
+    metaTitle: "Corporate Gifting Company in Greater Noida | Ravi Arts",
+    metaDescription: "Customised corporate gifts in Greater Noida: printed mugs, custom T-shirts and branded gift items with your logo. Order promotional products from Ravi Arts.",
     keywords: [
+      "Corporate Gifting Company Greater Noida",
       "best corporate gifts in kasna",
       "best corporate gifts in greater noida",
       "best corporate gifts in delhi",

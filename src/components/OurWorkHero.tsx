@@ -148,17 +148,17 @@ export default function OurWorkHero({
         {/* Top Center Heading: Our Work */}
         <div className="flex flex-col items-center text-center mb-4 sm:mb-8">
           <div className="inline-flex items-center gap-2 mb-1.5 sm:mb-2">
-            <span className="text-[10px] sm:text-xs font-bold tracking-widest text-slate-700 uppercase">
-              PORTFOLIO SHOWCASE
-            </span>
+            <h1 className="text-sm sm:text-base font-bold tracking-wide text-sky-600">
+              Explore Business Printing Portfolio
+            </h1>
             <span className="cmyk-gradient-bar" />
           </div>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
             Our{" "}
             <span className="bg-gradient-to-r from-sky-600 via-rose-600 to-amber-500 bg-clip-text text-transparent">
               Work
             </span>
-          </h1>
+          </h2>
         </div>
 
         {/* =========================================================================
@@ -188,7 +188,7 @@ export default function OurWorkHero({
                   >
                     <Image
                       src={prevSlide.mockupImage}
-                      alt={prevSlide.title}
+                      alt={`${prevSlide.title} - Explore Business Printing Portfolio`}
                       fill
                       sizes="230px"
                       className="w-full h-full object-cover object-top select-none pointer-events-none"
@@ -222,7 +222,7 @@ export default function OurWorkHero({
                   >
                     <Image
                       src={activeSlide.mockupImage}
-                      alt={activeSlide.title}
+                      alt={`${activeSlide.title} - Explore Business Printing Portfolio`}
                       fill
                       priority
                       sizes="(max-width: 768px) 94vw, (max-width: 1280px) 640px, 720px"
@@ -254,7 +254,7 @@ export default function OurWorkHero({
                   >
                     <Image
                       src={nextSlide.mockupImage}
-                      alt={nextSlide.title}
+                      alt={`${nextSlide.title} - Explore Business Printing Portfolio`}
                       fill
                       sizes="230px"
                       className="w-full h-full object-cover object-top select-none pointer-events-none"

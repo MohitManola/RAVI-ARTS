@@ -8,6 +8,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 export interface OtherServiceItem {
   slug: string;
   title: string;
+  primaryKeyword?: string;
   heroDescription: string;
   image: string;
 }
@@ -91,7 +92,7 @@ export default function OtherServicesSlider({ services }: OtherServicesSliderPro
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-100">
                   <Image
                     src={other.image}
-                    alt={other.title}
+                    alt={other.primaryKeyword ? `${other.primaryKeyword} - ${other.title}` : other.title}
                     fill
                     className="object-cover group-hover:scale-103 transition-transform duration-300"
                     sizes="(max-width: 640px) 280px, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"

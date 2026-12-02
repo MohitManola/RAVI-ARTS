@@ -117,7 +117,7 @@ export default function ContactPage() {
         <div className="absolute inset-0 z-0 hidden md:block">
           <Image
             src="/images/contact_us_top.png"
-            alt="Contact Us & Request a Quote - Ravi Arts Enterprises"
+            alt="Book Professional Printing Services Near Me - Contact Ravi Arts Enterprises"
             fill
             priority
             sizes="100vw"
@@ -131,18 +131,18 @@ export default function ContactPage() {
         {/* Content Container */}
         <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10">
           <div className="max-w-2xl md:max-w-3xl">
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="text-xs font-bold tracking-widest text-sky-400 uppercase">
-                GET IN TOUCH
-              </span>
+            <div className="inline-flex items-center gap-2 mb-2.5">
+              <h1 className="text-base sm:text-lg font-bold tracking-wide text-sky-400">
+                Book Professional Printing Services Near Me
+              </h1>
               <span className="cmyk-gradient-bar" />
             </div>
-            <h1 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl tracking-tight leading-tight">
+            <h2 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl tracking-tight leading-tight">
               Contact Us &amp; Request{" "}
               <span className="bg-gradient-to-r from-sky-400 via-rose-500 to-amber-400 bg-clip-text text-transparent">
                 a Quote
               </span>
-            </h1>
+            </h2>
             <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
               Have a question about materials, turnaround times, or need an urgent quotation?
               Our team at Kasna, Greater Noida is ready to assist you.

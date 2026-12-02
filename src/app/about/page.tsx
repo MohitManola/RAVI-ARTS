@@ -18,10 +18,13 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About Us - Printing & Signage Specialists in Kasna, Greater Noida",
+  title: {
+    absolute: "About Ravi Arts | Printing Company in Greater Noida",
+  },
   description:
-    "Learn about Ravi Arts Enterprises, Greater Noida's trusted printing, signage, and visual branding workshop in Kasna with eco-solvent printers, CNC/laser cutters, and in-house LED assembly.",
+    "Ravi Arts Enterprises is a trusted printing agency in Kasna, Greater Noida. Our experienced team runs a full-service printing press for businesses.",
   keywords: [
+    "Printing Company Greater Noida",
     "about ravi arts enterprises",
     "printing workshop kasna greater noida",
     "signage manufacturer greater noida",
@@ -32,9 +35,9 @@ export const metadata: Metadata = {
     canonical: "https://raviartsenterprises.com/about",
   },
   openGraph: {
-    title: "About Ravi Arts Enterprises | Kasna, Greater Noida",
+    title: "About Ravi Arts | Printing Company in Greater Noida",
     description:
-      "Inside our Kasna printing & signage workshop: large-format eco-solvent printers, CNC/laser routers, digital presses, and custom LED sign fabrication.",
+      "Ravi Arts Enterprises is a trusted printing agency in Kasna, Greater Noida. Our experienced team runs a full-service printing press for businesses.",
     url: "https://raviartsenterprises.com/about",
     siteName: "Ravi Arts Enterprises",
     images: [
@@ -42,7 +45,7 @@ export const metadata: Metadata = {
         url: "/images/newIMG.PNG",
         width: 1200,
         height: 630,
-        alt: "Ravi Arts Enterprises Printing Workshop in Kasna",
+        alt: "Printing Company Greater Noida - Ravi Arts Enterprises Workshop",
       },
     ],
     locale: "en_IN",
@@ -50,9 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Ravi Arts Enterprises | Kasna Greater Noida",
+    title: "About Ravi Arts | Printing Company in Greater Noida",
     description:
-      "Trusted printing, signage & 3D acrylic fabrication workshop in Kasna, Greater Noida.",
+      "Ravi Arts Enterprises is a trusted printing agency in Kasna, Greater Noida. Our experienced team runs a full-service printing press for businesses.",
     images: ["/images/newIMG.PNG"],
   },
 };
@@ -112,18 +115,18 @@ export default function AboutPage() {
         {/* Content Container */}
         <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10">
           <div className="max-w-2xl md:max-w-3xl">
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="text-xs font-bold tracking-widest text-sky-400 uppercase">
-                ABOUT OUR COMPANY
-              </span>
+            <div className="inline-flex items-center gap-2 mb-2.5">
+              <h1 className="text-base sm:text-lg font-bold tracking-wide text-sky-400">
+                Printing Company Greater Noida
+              </h1>
               <span className="cmyk-gradient-bar" />
             </div>
-            <h1 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl tracking-tight leading-tight">
+            <h2 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl tracking-tight leading-tight">
               Crafting Visual Excellence in Kasna &amp;{" "}
               <span className="bg-gradient-to-r from-sky-400 via-rose-500 to-amber-400 bg-clip-text text-transparent">
                 Beyond
               </span>
-            </h1>
+            </h2>
             <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
               We are a dedicated team of printing technologists, signage fabricators,
               and visual branding experts helping businesses build standout identities across Greater Noida since 2005.
@@ -147,14 +150,14 @@ export default function AboutPage() {
                   <div className="relative aspect-square w-full max-w-[280px] sm:max-w-[300px] transition-transform duration-500 group-hover:scale-105">
                     <Image
                       src="/images/logo_1.png"
-                      alt="Ravi Arts Enterprises Official Logo"
+                      alt="Printing Company Greater Noida - Ravi Arts Enterprises Logo"
                       fill
                       className="object-contain transition-opacity duration-500 group-hover:opacity-0"
                       priority
                     />
                     <Image
                       src="/images/logo_2.png"
-                      alt="Ravi Arts Enterprises Official Logo Hover"
+                      alt="Printing Company Greater Noida - Ravi Arts Enterprises Dark Logo"
                       fill
                       className="object-contain opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                       priority
@@ -331,7 +334,7 @@ export default function AboutPage() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <Image
                     src="/images/newIMG.PNG"
-                    alt="Ravi Arts High-Tech Industrial Printing Machinery"
+                    alt="Printing Company Greater Noida - Ravi Arts Industrial Printing Machinery"
                     fill
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-102"
                   />

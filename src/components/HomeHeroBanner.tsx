@@ -10,42 +10,61 @@ import QualityFeaturesSlider, {
   signageServicesLine,
 } from "@/components/QualityFeaturesSlider";
 
+const trustFeatures = [
+  {
+    title: "Quality Printing",
+    subtitle: "Sharp. Vibrant. Lasting.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Custom Design",
+    subtitle: "Your Vision, Our Creativity.",
+    icon: PenTool,
+  },
+  {
+    title: "Reliable Delivery",
+    subtitle: "On Time, Every Time.",
+    icon: Truck,
+  },
+];
+
 export default function HomeHeroBanner() {
   return (
     <section
       className="relative w-full bg-white select-none overflow-hidden"
       aria-label="Home Hero Banner"
     >
-      {/* Accessible semantic heading for SEO & screen readers */}
-      <h1 className="sr-only">
-        Where Quality Printing, Signage and Graphics Meet Brand Visibility - Ravi Arts Enterprises Kasna Greater Noida
-      </h1>
+      <div className="relative w-full bg-white">
+        {/* Desktop / Tablet Background Banner (md and up) */}
+        <div className="hidden md:block relative w-full aspect-[16/7] md:aspect-[1920/600] min-h-[480px] md:min-h-[540px] overflow-hidden bg-white">
+          <Image
+            src="/images/HomeHeroBanner_1.png"
+            alt="Digital Printing Services - Wide-format printing and signage studio at Ravi Arts Enterprises Greater Noida"
+            fill
+            priority
+            className="object-cover object-right select-none"
+            sizes="100vw"
+            quality={95}
+          />
+        </div>
 
-      {/* Desktop / Tablet Hero Banner (md and up) */}
-      <div className="hidden md:block relative w-full aspect-[16/7] md:aspect-[1920/600] min-h-[460px] md:min-h-[540px] overflow-hidden bg-white">
-        {/* Full-bleed Banner Image (Machine on the right, clean white canvas on the left) */}
-        <Image
-          src="/images/HomeHeroBanner_1.png"
-          alt="Where Quality Printing, Signage and Graphics Meet Brand Visibility - Ravi Arts Enterprises"
-          fill
-          priority
-          className="object-cover object-right select-none"
-          sizes="100vw"
-          quality={95}
-        />
-
-        {/* Content Overlay restricted strictly to the left clean white area */}
-        <div className="absolute left-[5%] md:left-[6%] top-1/2 -translate-y-1/2 z-10 w-full max-w-[90%] sm:max-w-[75%] md:max-w-[55%] lg:max-w-[50%] xl:max-w-[46%] flex flex-col justify-center">
-          {/* Kicker badge */}
-          <div className="inline-flex items-center gap-2 mb-3 sm:mb-4">
-            <span className="text-[9px] sm:text-[10px] md:text-xs font-bold tracking-wider sm:tracking-widest text-sky-600 uppercase">
+        {/* Single Hero Content Block (top on mobile, left overlay on desktop) */}
+        <div className="relative px-4 pt-5 pb-4 md:p-0 md:absolute md:left-[6%] md:top-1/2 md:-translate-y-1/2 md:z-10 md:w-full md:max-w-[55%] lg:max-w-[50%] xl:max-w-[46%] flex flex-col justify-center">
+          {/* Kicker */}
+          <div className="inline-flex items-center gap-2 mb-2 md:mb-3 flex-wrap">
+            <span className="text-[10px] md:text-xs font-bold tracking-wider md:tracking-widest text-sky-600 uppercase">
               ALL TYPES PRINTING, SIGNAGE &amp; GRAPHIC SOLUTIONS
             </span>
             <span className="cmyk-gradient-bar" />
           </div>
 
-          {/* Main Headline in 3 clear lines with reduced line gap */}
-          <h2 className="text-xl sm:text-2xl md:text-[28px] lg:text-[34px] xl:text-[40px] font-black text-slate-900 tracking-tight leading-[1.12] sm:leading-[1.14] md:leading-[1.15]">
+          {/* Primary SEO Keyword H1 (normal heading size, not too big) */}
+          <h1 className="text-base sm:text-lg md:text-xl font-extrabold text-slate-800 tracking-tight mb-1">
+            Digital Printing Services
+          </h1>
+
+          {/* Brand Headline */}
+          <h2 className="text-[25px] md:text-[26px] lg:text-[32px] xl:text-[38px] font-black text-slate-900 tracking-tight leading-[1.15]">
             <span className="block">Where Quality Printing,</span>
             <span className="block">Signage and Graphics Meet</span>
             <span className="block bg-gradient-to-r from-sky-600 via-rose-600 to-amber-500 bg-clip-text text-transparent">
@@ -54,7 +73,7 @@ export default function HomeHeroBanner() {
           </h2>
 
           {/* Action Buttons: Explore Services, Contact, WhatsApp */}
-          <div className="mt-5 sm:mt-6 md:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+          <div className="mt-4 md:mt-6 flex flex-wrap items-center gap-2 sm:gap-3.5">
             <Link
               href="/services"
               className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-sky-600 px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-sky-600/30 hover:bg-sky-500 hover:shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer"
@@ -81,110 +100,75 @@ export default function HomeHeroBanner() {
             </a>
           </div>
 
-          {/* Core Trust Features below Explore Services / Action buttons inside banner area */}
-          <div className="mt-5 sm:mt-6 md:mt-7 pt-4 sm:pt-5 border-t border-slate-200/80 flex flex-wrap items-center gap-x-5 sm:gap-x-6 md:gap-x-7 gap-y-3">
-            {/* 1. Quality Printing */}
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5 text-slate-900 shrink-0 stroke-[1.8]" />
-              <div className="space-y-0.5">
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">
-                  Quality Printing
-                </h3>
-                <p className="text-[10px] sm:text-xs text-slate-500 font-medium">
-                  Sharp. Vibrant. Lasting.
-                </p>
-              </div>
-            </div>
+          {/* Desktop Core Trust Features */}
+          <div className="hidden md:flex mt-6 pt-5 border-t border-slate-200/80 flex-wrap items-center gap-x-6 lg:gap-x-7 gap-y-3">
+            {trustFeatures.map((feat, idx) => {
+              const Icon = feat.icon;
+              return (
+                <React.Fragment key={feat.title}>
+                  {idx > 0 && (
+                    <div className="h-6 w-px bg-slate-300/80" aria-hidden="true" />
+                  )}
+                  <div className="flex items-center gap-2.5 sm:gap-3">
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-slate-900 shrink-0 stroke-[1.8]" />
+                    <div className="space-y-0.5">
+                      <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">
+                        {feat.title}
+                      </h3>
+                      <p className="text-[10px] sm:text-xs text-slate-500 font-medium">
+                        {feat.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                </React.Fragment>
+              );
+            })}
+          </div>
+        </div>
 
-            {/* Subtle Divider */}
-            <div className="hidden sm:block h-6 w-px bg-slate-300/80" aria-hidden="true" />
+        {/* Mobile Workshop Image + Compact Trust Strip (below md) */}
+        <div className="block md:hidden bg-white">
+          <div className="relative w-full aspect-[16/9] overflow-hidden bg-slate-50">
+            <Image
+              src="/images/HomeHeroBanner_mobile.jpg"
+              alt="Digital Printing Services - Wide-format CMYK printer, brochures, packaging boxes, and color swatches"
+              fill
+              priority
+              className="object-cover select-none"
+              sizes="100vw"
+              quality={95}
+            />
+            <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-white via-white/40 to-transparent pointer-events-none" />
+          </div>
 
-            {/* 2. Custom Design */}
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <PenTool className="h-4 w-4 sm:h-5 sm:w-5 text-slate-900 shrink-0 stroke-[1.8]" />
-              <div className="space-y-0.5">
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">
-                  Custom Design
-                </h3>
-                <p className="text-[10px] sm:text-xs text-slate-500 font-medium">
-                  Your Vision, Our Creativity.
-                </p>
-              </div>
-            </div>
-
-            {/* Subtle Divider */}
-            <div className="hidden sm:block h-6 w-px bg-slate-300/80" aria-hidden="true" />
-
-            {/* 3. Reliable Delivery */}
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <Truck className="h-4 w-4 sm:h-5 sm:w-5 text-slate-900 shrink-0 stroke-[1.8]" />
-              <div className="space-y-0.5">
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">
-                  Reliable Delivery
-                </h3>
-                <p className="text-[10px] sm:text-xs text-slate-500 font-medium">
-                  On Time, Every Time.
-                </p>
-              </div>
-            </div>
+          <div className="grid grid-cols-3 gap-2 px-3 py-3 bg-white border-t border-slate-100">
+            {trustFeatures.map((feat, idx) => {
+              const Icon = feat.icon;
+              return (
+                <div
+                  key={feat.title}
+                  className={`flex flex-col items-center text-center gap-1 ${
+                    idx === 1 ? "border-x border-slate-200/80 px-1" : ""
+                  }`}
+                >
+                  <Icon className="h-4 w-4 text-slate-900 stroke-[1.8]" />
+                  <span className="text-[11px] font-bold text-slate-900 leading-tight">
+                    {feat.title}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Mobile Hero Banner (below md) — Uses mobileBanner.png with all pre-rendered text and interactive touch targets */}
-      <div className="block md:hidden relative w-full aspect-square overflow-hidden bg-white select-none">
-        <Image
-          src="/images/mobileBanner.png"
-          alt="Where Quality Printing, Signage and Graphics Meet Brand Visibility - Ravi Arts Enterprises"
-          fill
-          priority
-          className="object-cover select-none"
-          sizes="100vw"
-          quality={95}
-        />
-
-        {/* Interactive Button Touch Targets positioned exactly over the banner's buttons */}
-        {/* Row 1, Left: Explore Services -> */}
-        <Link
-          href="/services"
-          aria-label="Explore Services"
-          className="absolute left-[7.1%] top-[52.2%] w-[26.8%] h-[6.1%] rounded-full z-10 focus:outline-none focus:ring-2 focus:ring-sky-500 active:scale-95 transition-transform"
-        />
-
-        {/* Row 1, Right: Contact */}
-        <Link
-          href="/contact"
-          aria-label="Contact Ravi Arts Enterprises"
-          className="absolute left-[35.5%] top-[52.2%] w-[18.5%] h-[6.1%] rounded-full z-10 focus:outline-none focus:ring-2 focus:ring-sky-500 active:scale-95 transition-transform"
-        />
-
-        {/* Row 2, Left: Call Contact */}
-        <a
-          href="tel:+919350036399"
-          aria-label="Call Ravi Arts Enterprises on +91 93500 36399"
-          className="absolute left-[7.1%] top-[59.5%] w-[18.5%] h-[6.1%] rounded-full z-10 focus:outline-none focus:ring-2 focus:ring-sky-500 active:scale-95 transition-transform"
-        />
-
-        {/* Row 2, Right: WhatsApp */}
-        <a
-          href="https://wa.me/919350036399?text=Hello%20Ravi%20Arts%20Enterprises%2C%20I%20would%20like%20to%20inquire%20about%20your%20printing%20and%20signage%20services."
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with Ravi Arts Enterprises on WhatsApp"
-          className="absolute left-[27.0%] top-[59.5%] w-[20.0%] h-[6.1%] rounded-full z-10 focus:outline-none focus:ring-2 focus:ring-emerald-500 active:scale-95 transition-transform"
-        />
-      </div>
-
       {/* Dual Text Sliders below Hero Banner (End to End Full Width) */}
       <div className="border-y border-sky-100 bg-slate-50/40 py-2.5 sm:py-3.5 space-y-1.5 sm:space-y-2 w-full overflow-hidden">
-        {/* Track 1: Auto scrolling Left to Right (Printing Services) */}
         <QualityFeaturesSlider
           direction="ltr"
           textItems={printingServicesLine}
           sliderId="features-track-1"
         />
-
-        {/* Track 2: Auto scrolling Right to Left (Signage & Branding Solutions) */}
         <QualityFeaturesSlider
           direction="rtl"
           textItems={signageServicesLine}

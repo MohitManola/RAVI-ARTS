@@ -28,12 +28,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://raviartsenterprises.com"),
   title: {
-    default: "Ravi Arts Enterprises | Printing & Signage Solutions Kasna Greater Noida",
+    default: "Digital Printing Services in Greater Noida | Ravi Arts",
     template: "%s | Ravi Arts Enterprises",
   },
   description:
-    "Kasna & Greater Noida's leading printing, LED glow sign boards, and 3D acrylic letters manufacturer. Flex banners, brochures, visiting cards, vinyl graphics, and corporate gifts with same-day express turnaround.",
+    "Looking for a printing shop near you? Ravi Arts Enterprises is a trusted printing company in Greater Noida for digital printing and signage. Call now!",
   keywords: [
+    "Digital Printing Services",
     "best printing press in kasna",
     "best acrylic letters printing in kasna",
     "best flex printing in greater noida",
@@ -75,23 +76,23 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://raviartsenterprises.com",
     siteName: "Ravi Arts Enterprises",
-    title: "Ravi Arts Enterprises | Premier Printing & Signage Solutions",
+    title: "Digital Printing Services in Greater Noida | Ravi Arts",
     description:
-      "Turning your ideas into impressions. Professional printing, LED signage, 3D acrylic letters, visiting cards, and branding in Kasna, Greater Noida.",
+      "Looking for a printing shop near you? Ravi Arts Enterprises is a trusted printing company in Greater Noida for digital printing and signage. Call now!",
     images: [
       {
         url: "/images/hero-showcase.webp",
         width: 1200,
         height: 630,
-        alt: "Ravi Arts Enterprises Printing & Signage",
+        alt: "Digital Printing Services - Ravi Arts Enterprises Greater Noida",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ravi Arts Enterprises | Printing & Signage Solutions",
+    title: "Digital Printing Services in Greater Noida | Ravi Arts",
     description:
-      "Kasna, Greater Noida's premier destination for large format flex, LED signs, 3D letters, and commercial printing.",
+      "Looking for a printing shop near you? Ravi Arts Enterprises is a trusted printing company in Greater Noida for digital printing and signage. Call now!",
     images: ["/images/hero-showcase.webp"],
   },
   icons: {

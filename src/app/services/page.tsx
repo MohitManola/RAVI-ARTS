@@ -472,7 +472,7 @@ function ServicesContent() {
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100 shadow-md">
                     <Image
                       src={svc.image}
-                      alt={svc.title}
+                      alt={`${svc.title} in Greater Noida - Ravi Arts`}
                       fill
                       className="object-cover"
                       loading="lazy"

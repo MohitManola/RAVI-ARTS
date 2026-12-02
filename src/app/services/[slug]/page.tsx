@@ -32,7 +32,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${service.metaTitle}`,
+    title: {
+      absolute: service.metaTitle,
+    },
     description: service.metaDescription,
     keywords: service.keywords,
     alternates: {
@@ -59,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           url: service.image,
           width: 1200,
           height: 630,
-          alt: service.title,
+          alt: `${service.primaryKeyword} - ${service.title}`,
         },
       ],
       locale: "en_IN",
@@ -198,9 +200,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               
               {/* Left Column: Title, Description, Meta & Direct Actions */}
               <div className="lg:col-span-7 space-y-4">
-                <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-                  {service.title}
-                </h1>
+                <div className="space-y-1.5">
+                  <h1 className="text-base sm:text-lg font-bold tracking-wide text-sky-400">
+                    {service.primaryKeyword}
+                  </h1>
+                  <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+                    {service.title}
+                  </h2>
+                </div>
 
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
                   {service.heroDescription}
@@ -226,7 +233,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 shadow-lg">
                   <Image
                     src={service.image}
-                    alt={`${service.title} by Ravi Arts Enterprises`}
+                    alt={`${service.primaryKeyword} - ${service.title} by Ravi Arts Enterprises`}
                     fill
                     priority
                     className="object-cover"

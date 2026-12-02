@@ -237,7 +237,7 @@ export default function PortfolioPage() {
             <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-slate-950">
               <Image
                 src={previewProject.image}
-                alt={previewProject.title}
+                alt={`${previewProject.title} - Explore Business Printing Portfolio`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 900px"
                 className="object-contain"

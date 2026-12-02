@@ -441,14 +441,14 @@ export default function HomePage() {
                   <div className="relative aspect-square w-full max-w-[200px] sm:max-w-[300px] transition-transform duration-500 group-hover:scale-105">
                     <Image
                       src="/images/logo_1.png"
-                      alt="Ravi Arts Enterprises Official Logo"
+                      alt="Digital Printing Services - Ravi Arts Enterprises Official Logo"
                       fill
                       className="object-contain transition-opacity duration-500 group-hover:opacity-0"
                       priority
                     />
                     <Image
                       src="/images/logo_2.png"
-                      alt="Ravi Arts Enterprises Official Logo Hover"
+                      alt="Digital Printing Services - Ravi Arts Enterprises Dark Logo"
                       fill
                       className="object-contain opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                       priority
@@ -519,7 +519,7 @@ export default function HomePage() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                   <Image
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} - Digital Printing Services Greater Noida`}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
