@@ -127,7 +127,7 @@ function ServicesContent() {
       category: "STATIONERY",
       title: "Visiting Cards & Business Stationery",
       subtitle: "Premium Business Cards, Letterheads, Envelopes & ID Cards",
-      desc: "Make an unforgettable first impression. We offer an extensive selection of paper stocks from 350 GSM art cards to textured metallic and velvet touch finishes, with options for embossed spot UV and gold/silver foiling.",
+      desc: "Make an unforgettable first impression. We offer an extensive selection of paper stocks from 300 GSM art cards to textured metallic and velvet touch finishes, with options for embossed spot UV and gold/silver foiling.",
       features: [
         "Matte, Gloss, Velvet & Soft Touch Lamination",
         "Raised Spot UV & Foil Stamping",
