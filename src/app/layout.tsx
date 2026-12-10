@@ -113,20 +113,28 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "LocalBusiness",
+      "@type": ["Organization", "LocalBusiness"],
       "@id": `${SITE_URL}/#organization`,
       name: "Ravi Arts Enterprises",
       alternateName: "Ravi Arts",
-      image: `${SITE_URL}/images/newLOGO.jpeg`,
-      logo: `${SITE_URL}/images/newLOGO.jpeg`,
-      url: SITE_URL,
-      telephone: ["+91-9350036399", "+91-9971145089"],
+      url: `${SITE_URL}/`,
+      logo: {
+        "@type": "ImageObject",
+        "@id": `${SITE_URL}/#logo`,
+        url: `${SITE_URL}/_next/image?url=%2Fimages%2FnewLOGO.jpeg&w=64&q=75`,
+        contentUrl: `${SITE_URL}/_next/image?url=%2Fimages%2FnewLOGO.jpeg&w=64&q=75`,
+        caption: "Ravi Arts Enterprises",
+      },
+      image: `${SITE_URL}/images/hero-showcase.webp`,
+      description:
+        "Ravi Arts Enterprises is a trusted printing and signage company in Kasna, Greater Noida, established in 2005, offering flex printing, sign boards, acrylic and 3D letters, offset and digital printing, vinyl printing, graphic design and corporate gifts.",
+      slogan: "All Types Printing, Signage & Graphic Solutions",
+      foundingDate: "2005",
       email: "raviarts29@gmail.com",
-      priceRange: "₹₹",
+      telephone: "+91-9350036399",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Kasna",
-        addressLocality: "Greater Noida/Delhi NCR",
+        addressLocality: "Kasna, Greater Noida",
         addressRegion: "Uttar Pradesh",
         postalCode: "201310",
         addressCountry: "IN",
@@ -136,51 +144,67 @@ const organizationSchema = {
         latitude: 28.4355,
         longitude: 77.5307,
       },
-      openingHoursSpecification: [
+      hasMap: "https://maps.app.goo.gl/8XEp1SBYLcZUSDV47",
+      areaServed: [
+        { "@type": "City", name: "Greater Noida" },
+        { "@type": "City", name: "Noida" },
+        { "@type": "AdministrativeArea", name: "Delhi NCR" },
+      ],
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "09:30",
+        closes: "18:30",
+      },
+      contactPoint: [
         {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-          ],
-          opens: "09:30",
-          closes: "18:30",
+          "@type": "ContactPoint",
+          telephone: "+91-9350036399",
+          contactType: "customer service",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
+        {
+          "@type": "ContactPoint",
+          telephone: "+91-9971145089",
+          contactType: "sales",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
         },
       ],
-      areaServed: [
-        "Kasna",
-        "Greater Noida",
-        "Noida",
-        "Delhi",
-        "Delhi NCR",
-        "Uttar Pradesh",
-        "UP",
-        "Yamuna Expressway",
-        "Surajpur",
-        "Ecotech Greater Noida",
-        "Pari Chowk",
+      knowsAbout: [
+        "Flex printing",
+        "Sign boards and signage",
+        "Acrylic and 3D letter boards",
+        "Offset printing",
+        "Digital printing",
+        "Eco-solvent and vinyl printing",
+        "Visiting cards and stationery",
+        "Graphic design and branding",
+        "Corporate gifts",
       ],
       sameAs: [
-        "https://maps.app.goo.gl/8XEp1SBYLcZUSDV47?g_st=iw",
-        "https://www.instagram.com/raviarts.ent?lqvp=cjJhZzVkajZrdHlv&utm_source=qr",
-        "https://www.facebook.com/share/1d34ZGEqGf/?mibextid=wwXIfr",
+        "https://www.instagram.com/raviarts.ent",
+        "https://www.facebook.com/share/1d34ZGEqGf/",
+        "https://maps.app.goo.gl/8XEp1SBYLcZUSDV47",
       ],
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       name: "Ravi Arts Enterprises",
+      description:
+        "Printing, signage and graphic solutions in Kasna, Greater Noida.",
+      inLanguage: "en-IN",
       publisher: { "@id": `${SITE_URL}/#organization` },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${SITE_URL}/services?q={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
     },
   ],
 };
@@ -204,7 +228,9 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#eff7ff] text-slate-900 selection:bg-sky-500 selection:text-white">
