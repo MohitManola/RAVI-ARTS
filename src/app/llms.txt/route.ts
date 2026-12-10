@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/siteConfig";
 export const dynamic = "force-static";
 
 export function GET() {
+
   const baseUrl = SITE_URL;
 
   const lines = [
